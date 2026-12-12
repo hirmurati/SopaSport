@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0f0e">
+<title>SOPA SPORT – Rezervo fushën</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0f0e;--panel:#171a19;--line:#2a2f2d;--tx:#f4f6f5;--mut:#98a09c;--g:#2fe36b;--gd:#0f3d22;--red:#e5484d;--rd:#3a1517;--r:14px}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font:16px/1.5 Barlow,system-ui,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+h1,h2,h3,.brand{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:800;letter-spacing:.01em;line-height:1}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+header{position:sticky;top:0;z-index:5;background:rgba(13,15,14,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:8px}
+.brand{font-size:26px}.brand b{color:var(--g);font-weight:800}
+.row{display:flex;gap:8px;align-items:center}
+header .wrap{flex-wrap:wrap;height:auto!important;min-height:56px;padding-top:8px;padding-bottom:8px}
+header .row{gap:6px;flex-wrap:wrap;margin-left:auto}
+@media (max-width:420px){.brand{font-size:21px}.pill{padding:6px 9px;font-size:13px}header .wrap{padding:0 10px}}
+.pill{color:var(--tx);text-decoration:none;white-space:nowrap;padding:7px 11px;border:1px solid var(--line);border-radius:99px;font-size:14px;font-weight:600}
+.btn{text-decoration:none;display:inline-block;background:var(--g);color:#04130a;font-weight:700;padding:14px 22px;border-radius:var(--r);font-size:17px;width:100%;text-align:center}
+.btn.sm{width:auto;padding:9px 16px;font-size:15px}
+.btn.ghost{background:none;color:var(--tx);border:1px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+/* hero: pitch lines */
+.hero{position:relative;padding:44px 0 36px;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero svg{position:absolute;right:-60px;top:-10px;width:340px;opacity:.5;pointer-events:none}
+
+.hero h1{font-size:clamp(46px,13vw,84px);text-transform:uppercase;max-width:9em;position:relative}
+.hero p{color:var(--mut);margin:14px 0 24px;max-width:30em;position:relative}
+.hero .btn{max-width:320px;position:relative;font-family:"Barlow Condensed";font-size:22px;letter-spacing:.03em}
+section{padding:34px 0;border-bottom:1px solid var(--line)}
+h2{font-size:34px;margin-bottom:16px;text-transform:uppercase}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.tab{padding:14px;border:1px solid var(--line);border-radius:var(--r);font-family:"Barlow Condensed";font-size:22px;font-weight:700;background:var(--panel)}
+.tab[aria-pressed=true]{background:var(--g);color:#04130a;border-color:var(--g)}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:12px;scrollbar-width:none}
+.day{flex:0 0 58px;padding:8px 0;border:1px solid var(--line);border-radius:12px;text-align:center;background:var(--panel)}
+.day small{display:block;color:var(--mut);font-size:12px}.day b{font-size:20px;font-family:"Barlow Condensed"}
+.day[aria-pressed=true]{border-color:var(--g);background:var(--gd)}
+.chips{display:flex;gap:8px;margin-bottom:14px}
+.chip{padding:8px 14px;border:1px solid var(--line);border-radius:99px;font-weight:600}
+.chip[aria-pressed=true]{border-color:var(--g);color:var(--g);background:var(--gd)}
+.slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.slot small{display:block;font-size:11px;font-weight:500}.slot b{font-weight:600}
+.slot{padding:8px 0;border-radius:10px;font-weight:600;background:var(--gd);color:var(--g);border:1px solid #1d6a3a}
+.slot.busy{background:var(--rd);color:#ff9ea1;border-color:#4a2024;cursor:not-allowed}.slot.busy b{text-decoration:line-through}
+.slot.past{background:var(--panel);color:var(--mut);border-color:var(--line);cursor:not-allowed}
+.slot[aria-pressed=true]{background:var(--g);color:#04130a}
+.legend{display:flex;gap:16px;color:var(--mut);font-size:13px;margin-top:12px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.sheet{position:fixed;inset:auto 0 0 0;z-index:9;background:var(--panel);border-top:1px solid var(--g);border-radius:20px 20px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .25s}
+.sheet.open{transform:none}
+.sheet .in{max-width:720px;margin:0 auto}
+.sum{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.price{font-family:"Barlow Condensed";font-size:40px;font-weight:800;color:var(--g)}
+input{width:100%;padding:13px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--tx);font:inherit;margin-bottom:10px}
+.msg{white-space:pre-line;padding:10px 12px;border-radius:10px;margin:10px 0;font-size:14px}
+.msg.err{background:var(--rd);color:#ffb4b7}.msg.ok{background:var(--gd);color:var(--g)}
+.bk{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.bk small{color:var(--mut)}
+.st-cancelled{color:var(--red)}
+.grid2{display:grid;gap:10px}
+table{width:100%;border-collapse:collapse}td{padding:7px 0;border-bottom:1px solid var(--line)}td:last-child{text-align:right}
+footer{padding:28px 0 40px;color:var(--mut);font-size:14px}
+.chat{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:4;display:flex;flex-direction:column;gap:8px}
+.chat a{padding:11px 16px;border-radius:99px;color:#fff;font-weight:700;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.45);text-align:center}
+.chat .wa{background:#1fa855}.chat .vi{background:#7360f2}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<script src="bg-video.js" defer></script>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand">SOPA<b>SPORT</b></div>
+  <div class="row">
+    <button class="pill" id="langBtn" aria-label="Language">EN</button>
+    <a class="pill hide" id="appLink" href="app.html" data-t="profile">Profili</a><a class="pill hide" id="admLink" href="admin.html" data-t="admin">Admin</a>
+    <button class="pill" id="accBtn"></button>
+  </div>
+</div></header>
+
+<main>
+<div class="hero"><div class="wrap">
+  <svg viewBox="0 0 340 340" fill="none" stroke="#2fe36b" stroke-width="3" aria-hidden="true"><circle cx="170" cy="170" r="70"/><path d="M0 170h340M170 0v340"/><rect x="40" y="40" width="260" height="260" rx="6"/></svg>
+  <h1 data-t="heroTitle"></h1>
+  <p data-t="heroText"></p>
+  <a class="btn" href="#book" data-t="cta"></a>
+</div>
+</div>
+
+<section id="book"><div class="wrap">
+  <h2 data-t="book"></h2>
+  <div class="tabs" id="fieldTabs"></div>
+  <div class="days" id="days"></div>
+  <label style="color:var(--mut);font-size:14px"><span data-t="otherDate"></span><input type="date" id="datePick" style="color-scheme:dark"></label>
+  <div class="slots" id="slots"></div>
+  <div class="legend"><span><i style="background:var(--g)"></i><span data-t="free"></span></span><span><i style="background:var(--red)"></i><span data-t="busy"></span></span></div>
+  <div id="bookMsg"></div>
+</div></section>
+
+<section id="mine" class="hide"><div class="wrap">
+  <h2 data-t="mine"></h2>
+  <div id="myList"></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2 data-t="prices"></h2>
+  <div class="card"><table id="priceTbl"></table></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2 data-t="info"></h2>
+  <div class="card grid2" id="info"></div>
+</div></section>
+</main>
+<footer><div class="wrap">© SOPA SPORT</div></footer>
+
+<!-- Kontakt direkt me menaxherin -->
+<div class="chat hide" id="chat"><a class="wa" id="chWa" target="_blank" rel="noopener">WhatsApp</a><a class="vi" id="chVi">Viber</a></div>
+
+<!-- Confirm sheet -->
+<div class="sheet" id="confirm" role="dialog" aria-modal="true"><div class="in">
+  <div id="cSum"></div>
+  <select id="cRep" style="width:100%;padding:12px;margin:10px 0 4px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--tx);font:inherit"></select>
+  <div class="sum"><span data-t="perSlot"></span><span id="cUnit"></span></div>
+  <div class="sum"><span data-t="total"></span><span class="price" id="cPrice"></span></div>
+  <div id="cMsg"></div>
+  <div class="row" style="margin-top:12px"><button class="btn ghost" id="cNo" data-t="back"></button><button class="btn" id="cYes" data-t="confirm"></button></div>
+</div></div>
+
+<!-- Auth sheet -->
+<div class="sheet" id="auth" role="dialog" aria-modal="true"><div class="in">
+  <h2 id="aTitle" style="margin-bottom:12px"></h2>
+  <div id="signupFields">
+    <input id="aFirst" autocomplete="given-name" data-p="first">
+    <input id="aLast" autocomplete="family-name" data-p="last">
+    <input id="aPhone" type="tel" autocomplete="tel" data-p="phone">
+  </div>
+  <input id="aEmail" type="email" autocomplete="email" placeholder="Email">
+  <input id="aPass" type="password" autocomplete="current-password" data-p="pass">
+  <div id="aMsg"></div>
+  <div class="row"><button class="btn ghost" id="aClose" data-t="back"></button><button class="btn" id="aGo"></button></div>
+  <button class="pill" id="aSwitch" style="margin-top:12px;border:0;color:var(--g)"></button>
+</div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+/* ====== KONFIGURIMI: vendosni vlerat nga Supabase > Project Settings > API ====== */
+const SUPABASE_URL = "https://fyiisbptbwazztsgsbzr.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_JULLI4zT6GMmnzmhvS0oZg_Dh8PkXNx";   // çelësi publik (anon). Mos përdorni kurrë service_role këtu.
+
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const $ = id => document.getElementById(id);
+
+/* ====== GJUHA ====== */
+const T = {
+sq:{wish:"Ju urojmë lojë të mirë!",title:"SOPA SPORT – Rezervoni fushën",profile:"Profili",admin:"Admin",heroTitle:"Luaj. Rezervo. Fito.",heroText:"Dy fusha të mbyllura futbolli në Lipjan. Zgjidhni orarin e lirë dhe rezervoni për pak sekonda.",cta:"REZERVO FUSHËN",book:"Rezervo fushën",free:"E lirë",busy:"E zënë",past:"Ka kaluar",mine:"Rezervimet e mia",prices:"Çmimet",perHour:"orë",info:"Informacione",total:"Totali",back:"Mbyll",confirm:"Konfirmo rezervimin",login:"Kyçu",signup:"Regjistrohu",logout:"Dil",noAcc:"Nuk keni llogari? Regjistrohuni",hasAcc:"Keni llogari? Kyçuni",first:"Emri",last:"Mbiemri",phone:"Numri i telefonit",pass:"Fjalëkalimi (të paktën 6 shenja)",booked:"Rezervimi u konfirmua.",cancel:"Anulo",cancelled:"I anuluar",confirmed:"I konfirmuar",completed:"I përfunduar",no_show:"Mosparaqitje",empty:"Ende nuk keni rezervime.",loginFirst:"Kyçuni për të rezervuar.",checkMail:"Kontrolloni email-in për të konfirmuar llogarinë, pastaj kyçuni.",hours:"Orari",addr:"Adresa",tel:"Telefoni",min:"min",setup:"Mungon konfigurimi i Supabase (SUPABASE_URL / ANON_KEY).",day:"çdo ditë",noSlots:"Nuk ka orare për këtë ditë.",sure:"Të anulohet rezervimi?",notConf:"Email-i nuk është konfirmuar. Hapni lidhjen që morët në email, pastaj kyçuni.",waText:"Përshëndetje, kam një pyetje për SOPA SPORT.",repOnce:"Vetëm një herë",repWeeks:"Çdo javë, për {n} javë",repDays:"Çdo ditë, për {n} ditë",terms:"termine",skipped:"Të zëna (nuk u rezervuan)",cancelSeries:"Anulo serinë",sureSeries:"Të anulohen të gjitha rezervimet e ardhshme të kësaj serie?",cancelledN:"Rezervime të anuluara",otherDate:"Ose zgjidhni një datë tjetër (deri në 1 vit përpara)",perSlot:"Çmimi për termin"},
+en:{wish:"Enjoy your game!",title:"SOPA SPORT – Book a pitch",profile:"Profile",admin:"Admin",heroTitle:"Book. Play. Win.",heroText:"Two indoor football pitches in Lipjan. Choose an available time and book in seconds.",cta:"BOOK A PITCH",book:"Book a pitch",free:"Available",busy:"Booked",past:"Past",mine:"My bookings",prices:"Prices",perHour:"hour",info:"Information",total:"Total",back:"Close",confirm:"Confirm booking",login:"Log in",signup:"Sign up",logout:"Log out",noAcc:"Don’t have an account? Sign up",hasAcc:"Already have an account? Log in",first:"First name",last:"Last name",phone:"Phone number",pass:"Password (at least 6 characters)",booked:"Your booking is confirmed.",cancel:"Cancel",cancelled:"Cancelled",confirmed:"Confirmed",completed:"Completed",no_show:"No-show",empty:"You have no bookings yet.",loginFirst:"Please log in to book.",checkMail:"Check your email to confirm your account, then log in.",hours:"Opening hours",addr:"Address",tel:"Phone",min:"min",setup:"Supabase is not configured (SUPABASE_URL / ANON_KEY).",day:"every day",noSlots:"No times are available on this day.",sure:"Cancel this booking?",notConf:"Your email is not confirmed yet. Open the link we sent you, then log in.",waText:"Hello, I have a question about SOPA SPORT.",repOnce:"One-time booking",repWeeks:"Weekly for {n} weeks",repDays:"Daily for {n} days",terms:"bookings",skipped:"Unavailable dates (not booked)",cancelSeries:"Cancel series",sureSeries:"Cancel all upcoming bookings in this series?",cancelledN:"Bookings cancelled",otherDate:"Or choose another date (up to 1 year ahead)",perSlot:"Price per booking"}
+};
+/* Mesazhet e databazës dhe të kyçjes: [shqip, anglisht] */
+const ERR=[["Rezervimet fillojnë vetëm në orë të plota","Bookings start on the hour only."],["Duhet të jeni i kyçur","Please log in first."],["Fusha nuk ekziston ose nuk është aktive","This pitch is not available."],["Fusha nuk ekziston","This pitch does not exist."],["Kohëzgjatje e palejuar","This booking length is not allowed."],["Nuk mund të rezervohet në të kaluarën","You cannot book a time in the past."],["Fillimi duhet të jetë në :00 ose :30","Bookings must start on the hour or half hour."],["Jashtë orarit të punës","This time is outside opening hours."],["Ky orar është i zënë","This time is already booked."],["Rezervimi nuk u gjet","Booking not found."],["Rezervimi nuk anulohet","This booking cannot be cancelled."],["Nuk keni leje","You do not have permission."],["Data është shumë larg","This date is too far ahead."],["Seria nuk u gjet","Booking series not found."],["Email-i ose fjalëkalimi është i pasaktë.","Invalid login credentials"],["Ekziston tashmë një llogari me këtë email.","User already registered"],["Fjalëkalimi duhet të ketë të paktën 6 shenja.","Password should be at least 6 characters"],["Adresa e email-it nuk është e vlefshme.","invalid format"],["Plotësoni email-in dhe fjalëkalimin.","missing email|Anonymous sign-ins|requires a valid password"],["Shumë tentativa. Provoni përsëri më vonë.","rate limit"]];
+function tr(m){
+  let x;
+  if(x=/Anulimi lejohet deri (\d+) orë/.exec(m)) return lang==="sq"?m:`Cancellations are allowed up to ${x[1]} hours before the start time.`;
+  if(x=/Numri i termineve .* deri në (\d+)/.exec(m)) return lang==="sq"?m:`Choose between 2 and ${x[1]} bookings.`;
+  for(const [sq,en] of ERR){
+    if(m===sq) return lang==="sq"?sq:en;
+    if(new RegExp(en,"i").test(m)) return lang==="sq"?sq:m;
+  }
+  return m;
+}
+const fname = n => lang==="en" ? String(n??"").replace(/^Fusha /,"Pitch ") : n;
+let lang = localStorage.getItem("lang") || "sq";
+const t = k => T[lang][k] || k;
+const DOW = {sq:["Die","Hën","Mar","Mër","Enj","Pre","Sht"],en:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"]};
+
+/* ====== GJENDJA ====== */
+const S = {venue:null,fields:[],hours:{},rules:[],field:null,date:null,dur:60,busy:[],busyKey:"",slot:null,staff:false,user:null,authMode:"login"};
+const pad = n => String(n).padStart(2,"0");
+const hm = m => pad(Math.floor(m/60)%24)+":"+pad(m%60);
+const toMin = s => { const [h,m]=s.split(":"); return +h*60+ +m; };
+/* mbyllja në minuta: 00:00 = 1440 (mesnatë); mbyllje <= hapje (p.sh. 01:00) = pas mesnate, ditën tjetër */
+const closeOf = h => { if(h.close_time.startsWith("00:00")) return 1440; const o=toMin(h.open_time), c=toMin(h.close_time); return c<=o ? c+1440 : c; };
+const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const eur = n => Number(n).toFixed(2).replace(/\.00$/,"")+"€";
+const msg = (el,type,txt) => { $(el).innerHTML = txt ? `<div class="msg ${type}">${esc(txt)}</div>` : ""; };
+
+/* ====== ORA NË ZONËN E QENDRËS (Europe/Belgrade) -> UTC ====== */
+function tzOffset(ms,tz){
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:tz,hourCycle:"h23",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23",second:"2-digit"}).formatToParts(new Date(ms)).map(x=>[x.type,x.value]));
+  return Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute,p.second) - Math.floor(ms/1000)*1000;
+}
+function localToUtc(dateStr,min,tz){
+  const [y,m,d]=dateStr.split("-").map(Number);
+  const guess = Date.UTC(y,m-1,d,0,min);
+  let ms = guess - tzOffset(guess,tz);
+  ms = guess - tzOffset(ms,tz);
+  return ms;
+}
+
+/* ====== PAMJA ====== */
+async function links(){
+  $("appLink").classList.toggle("hide",!S.user); let st=false;
+  if(S.user){ const {data}=await sb.from("user_roles").select("role").eq("user_id",S.user.id); st=(data||[]).some(r=>r.role!=="client"); }
+  S.staff=st;
+  $("admLink").classList.toggle("hide",!st);
+}
+function applyLang(){
+  document.documentElement.lang = lang; document.title = t("title"); renderFields();
+  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));
+  document.querySelectorAll("[data-p]").forEach(e=>e.placeholder=t(e.dataset.p));
+  $("langBtn").textContent = lang==="sq" ? "EN" : "SQ";
+  $("accBtn").textContent = S.user ? t("logout") : t("login");
+  renderAuthSheet(); renderDays(); renderDurs(); renderSlots(); renderPrices(); renderInfo(); loadMine(); links();
+}
+function isoDate(d){ return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; }
+
+function renderFields(){
+  $("fieldTabs").innerHTML = S.fields.map(f=>`<button class="tab" data-f="${f.id}" aria-pressed="${f.id===S.field}">${esc(fname(f.name))}</button>`).join("");
+  $("fieldTabs").querySelectorAll(".tab").forEach(b=>b.onclick=()=>{S.field=b.dataset.f;S.slot=null;renderFields();loadBusy();});
+}
+function renderDays(){
+  const out=[]; const now=new Date();
+  const base=venueToday(); for(let i=0;i<14;i++){ const d=new Date(base.getFullYear(),base.getMonth(),base.getDate()+i); const iso=isoDate(d);
+    out.push(`<button class="day" data-d="${iso}" aria-pressed="${iso===S.date}"><small>${DOW[lang][d.getDay()]}</small><b>${d.getDate()}</b></button>`); }
+  $("days").innerHTML = out.join("");
+  $("days").querySelectorAll(".day").forEach(b=>b.onclick=()=>{S.date=b.dataset.d;S.slot=null;renderDays();loadBusy();});
+  const p=$("datePick"); p.min=isoDate(base); p.max=isoDate(new Date(base.getFullYear()+1,base.getMonth(),base.getDate())); p.value=S.date||"";
+  p.onchange=()=>{ if(!p.value||p.value<p.min||p.value>p.max){ p.value=S.date; return; } S.date=p.value;S.slot=null;renderDays();loadBusy(); };
+}
+function venueToday(){ return new Date(new Intl.DateTimeFormat("en-CA",{timeZone:S.venue?.timezone||"Europe/Belgrade",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())+"T12:00:00"); }
+function renderDurs(){}  // kohëzgjatja është gjithmonë 60 min
+function renderSlots(){
+  if(!S.venue||!S.date||S.busyKey!==S.field+S.date){ $("slots").innerHTML=""; return; }
+  const dow = new Date(S.date+"T12:00:00").getDay(), h = S.hours[dow];
+  if(!h){ $("slots").innerHTML=`<p style="grid-column:1/-1;color:var(--mut)">${t("noSlots")}</p>`; return; }
+  const open=toMin(h.open_time), close = closeOf(h);
+  const tz=S.venue.timezone, now=Date.now(), out=[];
+  for(let s=Math.ceil(open/60)*60; s+S.dur<=close; s+=60){
+    const a=localToUtc(S.date,s,tz), b=a+S.dur*60000;
+    const past = a<=now, taken = !past && S.busy.some(r=>a<r.e && b>r.s);
+    out.push(`<button class="slot${taken?" busy":past?" past":""}" ${taken||past?"disabled":""} data-s="${s}" aria-pressed="${S.slot===s}"><b>${hm(s)}</b><small>${t(past?"past":taken?"busy":"free")}</small></button>`);
+  }
+  $("slots").innerHTML = out.join("");
+  $("slots").querySelectorAll(".slot:not(:disabled)").forEach(b=>b.onclick=()=>openConfirm(+b.dataset.s));
+}
+function rateFor(min,dow){
+  const r = S.rules.filter(x=>x.field_id===S.field && (x.day_of_week===null||x.day_of_week===dow) && (min>=1440 ? x.to_time.startsWith("00:00") : (min>=toMin(x.from_time) && min<(x.to_time.startsWith("00:00")?1440:toMin(x.to_time)))))
+    .sort((a,b)=>(b.day_of_week!==null)-(a.day_of_week!==null))[0];
+  return r ? +r.price_per_hour : +S.fields.find(f=>f.id===S.field).base_price_per_hour;
+}
+function renderPrices(){
+  $("priceTbl").innerHTML = S.fields.map(f=>{
+    const rules=S.rules.filter(r=>r.field_id===f.id);
+    const rows=[`<tr><td>${esc(fname(f.name))}</td><td>${eur(f.base_price_per_hour)} / ${t("perHour")}</td></tr>`];
+    rules.forEach(r=>rows.push(`<tr><td style="color:var(--mut);padding-left:12px">${r.from_time.slice(0,5)}–${r.to_time.slice(0,5)} ${r.day_of_week===null?t("day"):DOW[lang][r.day_of_week]}</td><td>${eur(r.price_per_hour)} / ${t("perHour")}</td></tr>`));
+    return rows.join("");
+  }).join("");
+}
+function mgrNumber(){ let d=(S.venue?.phone||"").replace(/\D/g,""); if(!d) return ""; if(d.startsWith("00")) d=d.slice(2); else if(d.startsWith("0")) d="383"+d.slice(1); return d.replace(/^3830/,"383"); }
+function setChat(){ const n=mgrNumber(); $("chat").classList.toggle("hide",!n); if(!n) return;
+  $("chWa").href=`https://wa.me/${n}?text=${encodeURIComponent(t("waText"))}`; $("chVi").href=`viber://chat?number=%2B${n}`; }
+function renderInfo(){
+  if(!S.venue) return;
+  setChat();
+  const v=S.venue, hrs=Object.keys(S.hours).sort().map(d=>`${DOW[lang][d]} ${S.hours[d].open_time.slice(0,5)}–${S.hours[d].close_time.slice(0,5)}`).join(", ");
+  $("info").innerHTML = `<div><b>${t("addr")}:</b> ${esc(v.address||"-")}</div><div><b>${t("tel")}:</b> ${v.phone?`<a style="color:var(--g)" href="tel:${esc(v.phone)}">${esc(v.phone)}</a>`:"-"}</div><div><b>${t("hours")}:</b> ${esc(hrs)}</div>`;
+}
+
+/* ====== TË DHËNAT ====== */
+async function init(){
+  if((SUPABASE_URL.includes("YOUR-PROJECT")||SUPABASE_ANON_KEY.includes("YOUR-ANON"))){ msg("bookMsg","err",t("setup")); applyLang(); return; }
+  const {data:{session}} = await sb.auth.getSession(); S.user = session?.user||null;
+  sb.auth.onAuthStateChange((_e,s)=>{S.user=s?.user||null;applyLang();});
+  const [v,f,h,r] = await Promise.all([
+    sb.from("venues").select("*").limit(1).single(),
+    sb.from("fields").select("*").eq("is_active",true).order("sort_order"),
+    sb.from("opening_hours").select("*"),
+    sb.from("pricing_rules").select("*")]);
+  if(v.error||f.error){ msg("bookMsg","err",(v.error||f.error).message); applyLang(); return; }
+  S.venue=v.data; S.fields=f.data; S.rules=r.data||[];
+  (h.data||[]).forEach(x=>S.hours[x.day_of_week]=x);
+  S.field=S.fields[0]?.id; S.date=isoDate(venueToday());
+  renderFields(); applyLang(); loadBusy();
+}
+async function loadBusy(){
+  if(!S.field||!S.date) return;
+  const key=S.field+S.date;
+  const hh=S.hours[new Date(S.date+"T12:00:00").getDay()];
+  const days=[S.date];
+  if(hh && closeOf(hh)>1440){ const [y,m,d]=S.date.split("-").map(Number), n=new Date(Date.UTC(y,m-1,d+1)); days.push(n.toISOString().slice(0,10)); }   // termini pas mesnate bie në ditën tjetër
+  const res=await Promise.all(days.map(p_day=>sb.rpc("get_busy_slots",{p_field_id:S.field,p_day})));
+  if(key!==S.field+S.date) return;   // përgjigje e vjetër: u ndërrua fusha/data
+  const error=res.find(r=>r.error)?.error, data=res.flatMap(r=>r.data||[]);
+  if(error){ S.busyKey=""; renderSlots(); msg("bookMsg","err",error.message); return; }
+  S.busy=data.map(r=>({s:Date.parse(r.starts_at),e:Date.parse(r.ends_at)}));
+  S.busyKey=key; renderSlots();
+}
+/* Sinkronizimi: rezervimet e reja (p.sh. nga stafi) shfaqen pa rifreskim të faqes */
+setInterval(()=>{ if(!document.hidden && S.venue) loadBusy(); },30000);
+document.addEventListener("visibilitychange",()=>{ if(!document.hidden && S.venue) loadBusy(); });
+
+/* ====== REZERVIMI ====== */
+function openConfirm(min){
+  if(!S.user){ msg("bookMsg","err",t("loginFirst")); openAuth(); return; }
+  S.slot=min; renderSlots();
+  const f=S.fields.find(x=>x.id===S.field), dow=new Date(S.date+"T12:00:00").getDay();
+  const price = rateFor(min,dow)*S.dur/60;
+  $("cSum").innerHTML = `<h2 style="margin-bottom:8px">${esc(fname(f.name))}</h2><div class="sum"><span>${S.date}</span><span>${hm(min)}–${hm(min+S.dur)}</span></div>`;
+  S.price = price;
+  $("cRep").innerHTML = ["1:7","4:7","8:7","12:7","26:7","7:1","14:1"].map(v=>{const [n,e]=v.split(":");return `<option value="${v}">${n==="1"?t("repOnce"):t(e==="7"?"repWeeks":"repDays").replace("{n}",n)}</option>`;}).join("");
+  $("cRep").onchange = () => { const n=parseInt($("cRep").value); $("cPrice").textContent = (n>1?n+" × "+eur(S.price)+" = ":"")+eur(S.price*n); };
+  $("cUnit").textContent = eur(price); $("cPrice").textContent = eur(price); msg("cMsg","",""); $("confirm").classList.add("open");
+}
+$("cNo").onclick = () => { $("confirm").classList.remove("open"); S.slot=null; renderSlots(); };
+$("cYes").onclick = async () => {
+  $("cYes").disabled=true;
+  await sb.from("profiles").update({language:lang}).eq("id",S.user.id);   // gjuha e email-it të konfirmimit
+  const [n,every]=$("cRep").value.split(":").map(Number), start = new Date(localToUtc(S.date,S.slot,S.venue.timezone)).toISOString();
+  const args={p_field_id:S.field,p_starts_at:start,p_duration_min:S.dur};
+  if(n>1){ args.p_weeks=n; args.p_every_days=every; }
+  if(S.staff) args.p_user_id=S.user.id;
+  const {data,error}=await sb.rpc(n>1?"create_recurring_booking":"create_booking",args);
+  $("cYes").disabled=false;
+  if(error){ msg("cMsg","err",tr(error.message)); loadBusy(); return; }
+  const info=`${fname(S.fields.find(f=>f.id===S.field).name)}\n${S.date.split("-").reverse().join(".")}, ${hm(S.slot)}–${hm(S.slot+S.dur)}`;
+  $("confirm").classList.remove("open"); S.slot=null;
+  let m=`✅ ${t("booked")}\n${info}\n`;
+  if(n>1){ m += ` ${data.created} ${t("terms")} · ${t("total")}: ${eur(data.total)}.` + (data.skipped.length ? ` ${t("skipped")}: ${data.skipped.join(", ")}` : ""); }
+  if(n===1) m += ` ${t("total")}: ${eur(data.price)}.`;
+  m += `\n${t("wish")}`;
+  msg("bookMsg","ok",m); await loadBusy(); loadMine(); $("bookMsg").scrollIntoView({block:"center"});
+};
+async function loadMine(){
+  $("mine").classList.toggle("hide",!S.user); if(!S.user) return;
+  const q=()=>sb.from("bookings").select("*,fields(name)").eq("user_id",S.user.id), nowIso=new Date().toISOString();
+  const [up,past]=await Promise.all([q().gte("starts_at",nowIso).order("starts_at").limit(200), q().lt("starts_at",nowIso).order("starts_at",{ascending:false}).limit(10)]);
+  const error=up.error||past.error, data=[...(up.data||[]),...(past.data||[])];
+  if(error){ $("myList").innerHTML=`<div class="msg err">${esc(error.message)}</div>`; return; }
+  const tz=S.venue?.timezone||"Europe/Belgrade", loc=lang==="sq"?"sq-AL":"en-GB", seen=new Set();
+  $("myList").innerHTML = data.length ? data.map(b=>{
+    const when=new Date(b.starts_at).toLocaleString(loc,{timeZone:tz,weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
+    const active = b.status==="confirmed"&&new Date(b.starts_at)>new Date();
+    let ser=""; if(active&&b.series_id&&!seen.has(b.series_id)){ seen.add(b.series_id); ser=`<button class="btn ghost sm" data-cs="${b.series_id}">↻ ${t("cancelSeries")}</button>`; }
+    return `<div class="bk"><div><b>${esc(fname(b.fields?.name))}</b> · ${esc(when)}<br><small>${b.duration_min} ${t("min")} · ${eur(b.price)} · <span class="${b.status==="cancelled"?"st-cancelled":""}">${t(b.status)}</span></small></div>${active?`<span class="row"><button class="btn ghost sm" data-c="${b.id}">${t("cancel")}</button>${ser}</span>`:""}</div>`;
+  }).join("") : `<p style="color:var(--mut)">${t("empty")}</p>`;
+  $("myList").querySelectorAll("[data-cs]").forEach(b=>b.onclick=async()=>{ if(!confirm(t("sureSeries"))) return; const {data,error}=await sb.rpc("cancel_series",{p_series_id:b.dataset.cs}); alert(error?tr(error.message):`${t("cancelledN")}: ${data}`); loadMine(); loadBusy(); });
+  $("myList").querySelectorAll("[data-c]").forEach(b=>b.onclick=async()=>{
+    if(!confirm(t("sure"))) return;
+    const {error}=await sb.rpc("cancel_booking",{p_booking_id:b.dataset.c});
+    if(error) alert(tr(error.message)); loadMine(); loadBusy();
+  });
+}
+
+/* ====== LLOGARIA ====== */
+function renderAuthSheet(){
+  const su=S.authMode==="signup";
+  $("aTitle").textContent=t(su?"signup":"login"); $("aGo").textContent=t(su?"signup":"login");
+  $("aSwitch").textContent=t(su?"hasAcc":"noAcc"); $("signupFields").classList.toggle("hide",!su);
+  $("aPass").autocomplete=su?"new-password":"current-password";
+}
+function openAuth(){ msg("aMsg","",""); $("auth").classList.add("open"); }
+$("aClose").onclick=()=>$("auth").classList.remove("open");
+$("aSwitch").onclick=()=>{S.authMode=S.authMode==="login"?"signup":"login";renderAuthSheet();};
+$("accBtn").onclick=async()=>{ if(S.user){ await sb.auth.signOut(); } else openAuth(); };
+$("aGo").onclick=async()=>{
+  const email=$("aEmail").value.trim(), password=$("aPass").value;
+  let res;
+  if(S.authMode==="signup"){
+    res=await sb.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname,data:{first_name:$("aFirst").value.trim(),last_name:$("aLast").value.trim(),phone:$("aPhone").value.trim()}}});
+    if(!res.error && !res.data.session){ msg("aMsg","ok",t("checkMail")); return; }
+  } else res=await sb.auth.signInWithPassword({email,password});
+  if(res.error){ msg("aMsg","err",/not confirmed/i.test(res.error.message)?t("notConf"):tr(res.error.message)); return; }
+  $("auth").classList.remove("open");
+};
+$("langBtn").onclick=()=>{ lang=lang==="sq"?"en":"sq"; localStorage.setItem("lang",lang); applyLang(); };
+
+
+
+applyLang(); init();
+</script>
+</body>
+</html>
