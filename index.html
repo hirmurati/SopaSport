@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0f0e">
+<title>SOPA SPORT – Rezervo fushën</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0f0e;--panel:#171a19;--line:#2a2f2d;--tx:#f4f6f5;--mut:#98a09c;--g:#2fe36b;--gd:#0f3d22;--red:#e5484d;--rd:#3a1517;--r:14px}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font:16px/1.5 Barlow,system-ui,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+h1,h2,h3,.brand{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:800;letter-spacing:.01em;line-height:1}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+header{position:sticky;top:0;z-index:5;background:rgba(13,15,14,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:8px}
+.brand{font-size:26px}.brand b{color:var(--g);font-weight:800}
+.row{display:flex;gap:8px;align-items:center}
+header .wrap{flex-wrap:wrap;height:auto!important;min-height:56px;padding-top:8px;padding-bottom:8px}
+header .row{gap:6px;flex-wrap:wrap;margin-left:auto}
+@media (max-width:420px){.brand{font-size:21px}.pill{padding:6px 9px;font-size:13px}header .wrap{padding:0 10px}}
+.pill{color:var(--tx);text-decoration:none;white-space:nowrap;padding:7px 11px;border:1px solid var(--line);border-radius:99px;font-size:14px;font-weight:600}
+.btn{text-decoration:none;display:inline-block;background:var(--g);color:#04130a;font-weight:700;padding:14px 22px;border-radius:var(--r);font-size:17px;width:100%;text-align:center}
+.btn.sm{width:auto;padding:9px 16px;font-size:15px}
+.btn.ghost{background:none;color:var(--tx);border:1px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+/* hero: pitch lines */
+.hero{position:relative;padding:44px 0 36px;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero svg{position:absolute;right:-60px;top:-10px;width:340px;opacity:.5;pointer-events:none}
+
+.hero h1{font-size:clamp(46px,13vw,84px);text-transform:uppercase;max-width:9em;position:relative}
+.hero p{color:var(--mut);margin:14px 0 24px;max-width:30em;position:relative}
+.hero .btn{max-width:320px;position:relative;font-family:"Barlow Condensed";font-size:22px;letter-spacing:.03em}
+section{padding:34px 0;border-bottom:1px solid var(--line)}
+h2{font-size:34px;margin-bottom:16px;text-transform:uppercase}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.tab{padding:14px;border:1px solid var(--line);border-radius:var(--r);font-family:"Barlow Condensed";font-size:22px;font-weight:700;background:var(--panel)}
+.tab[aria-pressed=true]{background:var(--g);color:#04130a;border-color:var(--g)}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:12px;scrollbar-width:none}
+.day{flex:0 0 58px;padding:8px 0;border:1px solid var(--line);border-radius:12px;text-align:center;background:var(--panel)}
+.day small{display:block;color:var(--mut);font-size:12px}.day b{font-size:20px;font-family:"Barlow Condensed"}
+.day[aria-pressed=true]{border-color:var(--g);background:var(--gd)}
+.chips{display:flex;gap:8px;margin-bottom:14px}
+.chip{padding:8px 14px;border:1px solid var(--line);border-radius:99px;font-weight:600}
+.chip[aria-pressed=true]{border-color:var(--g);color:var(--g);background:var(--gd)}
+.slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.slot small{display:block;font-size:11px;font-weight:500}.slot b{font-weight:600}
+.slot{padding:8px 0;border-radius:10px;font-weight:600;background:var(--gd);color:var(--g);border:1px solid #1d6a3a}
+.slot.busy{background:var(--rd);color:#ff9ea1;border-color:#4a2024;cursor:not-allowed}.slot.busy b{text-decoration:line-through}
+.slot.past{background:var(--panel);color:var(--mut);border-color:var(--line);cursor:not-allowed}
+.slot[aria-pressed=true]{background:var(--g);color:#04130a}
+.legend{display:flex;gap:16px;color:var(--mut);font-size:13px;margin-top:12px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.sheet{position:fixed;inset:auto 0 0 0;z-index:9;background:var(--panel);border-top:1px solid var(--g);border-radius:20px 20px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .25s}
+.sheet.open{transform:none}
+video{pointer-events:none}
+video::-webkit-media-controls,video::-webkit-media-controls-panel,video::-webkit-media-controls-start-playback-button,video::-webkit-media-controls-overlay-play-button,video::-webkit-media-controls-enclosure{display:none!important;-webkit-appearance:none;opacity:0}
+.sheet .in{max-width:720px;margin:0 auto}
+.sum{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.price{font-family:"Barlow Condensed";font-size:40px;font-weight:800;color:var(--g)}
+input{width:100%;padding:13px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--tx);font:inherit;margin-bottom:10px}
+.msg{white-space:pre-line;padding:10px 12px;border-radius:10px;margin:10px 0;font-size:14px}
+.msg.err{background:var(--rd);color:#ffb4b7}.msg.ok{background:var(--gd);color:var(--g)}
+.bk{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.bk small{color:var(--mut)}
+.st-cancelled{color:var(--red)}
+.grid2{display:grid;gap:10px}
+table{width:100%;border-collapse:collapse}td{padding:7px 0;border-bottom:1px solid var(--line)}td:last-child{text-align:right}
+footer{padding:28px 0 40px;color:var(--mut);font-size:14px}
+.chat{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:4;display:flex;flex-direction:column;gap:8px}
+.chat a{padding:11px 16px;border-radius:99px;color:#fff;font-weight:700;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.45);text-align:center}
+.chat .wa{background:#1fa855}.chat .vi{background:#7360f2}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+#appLink[data-n]::after{content:attr(data-n);background:#e0474c;color:#fff;border-radius:10px;padding:1px 7px;margin-left:6px;font-size:12px;font-weight:700}
+</style>
+<script src="bg-video.js" defer></script>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand">SOPA<b>SPORT</b></div>
+  <div class="row">
+    <button class="pill" id="langBtn" aria-label="Language">EN</button>
+    <a class="pill hide" id="appLink" href="app.html" data-t="profile">Profili</a><a class="pill hide" id="admLink" href="admin.html" data-t="admin">Admin</a>
+    <button class="pill" id="accBtn"></button>
+  </div>
+</div></header>
+
+<main>
+<div class="hero"><div class="wrap">
+  <svg viewBox="0 0 340 340" fill="none" stroke="#2fe36b" stroke-width="3" aria-hidden="true"><circle cx="170" cy="170" r="70"/><path d="M0 170h340M170 0v340"/><rect x="40" y="40" width="260" height="260" rx="6"/></svg>
+  <h1 data-t="heroTitle"></h1>
+  <p data-t="heroText"></p>
+  <a class="btn" href="#book" data-t="cta"></a>
+</div>
+</div>
+
+<section id="book"><div class="wrap">
+  <h2 data-t="book"></h2>
+  <div id="promoBanner"></div>
+  <div class="tabs" id="fieldTabs"></div>
+  <div class="days" id="days"></div>
+  <label style="color:var(--mut);font-size:14px"><span data-t="otherDate"></span><input type="date" id="datePick" style="color-scheme:dark"></label>
+  <div class="slots" id="slots"></div>
+  <div class="legend"><span><i style="background:var(--g)"></i><span data-t="free"></span></span><span><i style="background:var(--red)"></i><span data-t="busy"></span></span></div>
+  <div id="bookMsg"></div>
+</div></section>
+
+<section id="mine" class="hide"><div class="wrap">
+  <h2 data-t="mine"></h2>
+  <div id="myList"></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2 data-t="prices"></h2>
+  <div class="card"><table id="priceTbl"></table></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2 data-t="info"></h2>
+  <div class="card grid2" id="info"></div>
+</div></section>
+</main>
+<footer><div class="wrap">© SOPA SPORT</div></footer>
+
+<!-- Kontakt direkt me menaxherin -->
+<div class="chat hide" id="chat"><a class="wa" id="chWa" target="_blank" rel="noopener">WhatsApp</a><a class="vi" id="chVi">Viber</a></div>
+
+<!-- Confirm sheet -->
+<div class="sheet" id="confirm" role="dialog" aria-modal="true"><div class="in">
+  <div id="cSum"></div>
+  <select id="cRep" style="width:100%;padding:12px;margin:10px 0 4px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--tx);font:inherit"></select>
+  <div id="cPromo"></div>
+  <div id="cPay" style="margin:6px 0;font-size:14px"></div>
+  <div class="sum"><span data-t="perSlot"></span><span id="cUnit"></span></div>
+  <div class="sum"><span data-t="total"></span><span class="price" id="cPrice"></span></div>
+  <div id="cMsg"></div>
+  <div class="row" style="margin-top:12px"><button class="btn ghost" id="cNo" data-t="back"></button><button class="btn" id="cYes" data-t="confirm"></button></div>
+</div></div>
+
+<!-- Auth sheet -->
+<div class="sheet" id="auth" role="dialog" aria-modal="true"><div class="in">
+  <h2 id="aTitle" style="margin-bottom:12px"></h2>
+  <div id="signupFields">
+    <input id="aFirst" autocomplete="given-name" data-p="first">
+    <input id="aLast" autocomplete="family-name" data-p="last">
+    <input id="aPhone" type="tel" autocomplete="tel" data-p="phone">
+  </div>
+  <input id="aEmail" type="email" autocomplete="email" placeholder="Email">
+  <input id="aPass" type="password" autocomplete="current-password" data-p="pass">
+  <input id="aPass2" type="password" autocomplete="new-password" data-p="pass2" class="hide">
+  <button class="pill" id="aForgot" style="margin:0 0 8px;border:0;color:var(--g);padding-left:0"></button>
+  <div id="aMsg"></div>
+  <div class="row"><button class="btn ghost" id="aClose" data-t="back"></button><button class="btn" id="aGo"></button></div>
+  <button class="pill" id="aSwitch" style="margin-top:12px;border:0;color:var(--g)"></button>
+</div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+/* ====== KONFIGURIMI: vendosni vlerat nga Supabase > Project Settings > API ====== */
+const SUPABASE_URL = "https://fyiisbptbwazztsgsbzr.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_JULLI4zT6GMmnzmhvS0oZg_Dh8PkXNx";   // çelësi publik (anon). Mos përdorni kurrë service_role këtu.
+
+const RECOVERY = /type=recovery/.test(location.hash+location.search);   // hapur nga lidhja e email-it për fjalëkalim të ri
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const $ = id => document.getElementById(id);
+
+/* ====== GJUHA ====== */
+const T = {
+sq:{payInfo:"Pagesa bëhet në vend, para ose pas lojës.",paid:"Paguar",payOnsite:"Pagesa në vend",seriesNote:"Seria anulohet vetëm përmes menaxherit.",seriesNote2:"Mund të anuloni data të veçanta; seria e plotë anulohet vetëm përmes menaxherit.",docPdf:"PDF",docCal:"+ Kalendar",promoHead:"Promo për rezervime afatgjata",promoSave:"Kurseni",promoHint:"Zgjidhni një orë dhe më pas planin (muaj ose vit).",repMonths:"Çdo javë, për {m} muaj ({n} javë)",repYear:"Çdo javë, për 1 vit (52 javë)",promo:"Promo",again:"Rezervo përsëri",rebookNo:"Kjo orë nuk është e lirë. Zgjidhni një orë tjetër.",needPhone:"Shkruani numrin e telefonit (të paktën 8 shifra), që t'ju kontaktojmë nëse ka ndryshim.",forgot:"Harruat fjalëkalimin?",resetTitle:"Rivendos fjalëkalimin",resetSend:"Dërgo lidhjen",resetSent:"Nëse ky email ka llogari, do të merrni një lidhje për të krijuar fjalëkalim të ri. Kontrolloni edhe dosjen Spam.",newTitle:"Fjalëkalim i ri",newSave:"Ruaj fjalëkalimin",newPass:"Fjalëkalimi i ri (të paktën 6 shenja)",pass2:"Përsërit fjalëkalimin e ri",passMismatch:"Fjalëkalimet nuk përputhen.",passShort:"Fjalëkalimi duhet të ketë të paktën 6 shenja.",passSaved:"Fjalëkalimi u ndryshua. Tani jeni i kyçur.",backLogin:"Kthehu te kyçja",needEmail:"Shkruani email-in me të cilin jeni regjistruar.",wish:"Ju urojmë lojë të mirë!",title:"SOPA SPORT – Rezervoni fushën",profile:"Profili",admin:"Admin",heroTitle:"Luaj. Rezervo. Fito.",heroText:"Dy fusha të mbyllura futbolli në Lipjan. Zgjidhni orarin e lirë dhe rezervoni për pak sekonda.",cta:"REZERVO FUSHËN",book:"Rezervo fushën",free:"E lirë",busy:"E zënë",past:"Ka kaluar",mine:"Rezervimet e mia",prices:"Çmimet",perHour:"orë",info:"Informacione",total:"Totali",back:"Mbyll",confirm:"Konfirmo rezervimin",login:"Kyçu",signup:"Regjistrohu",logout:"Dil",noAcc:"Nuk keni llogari? Regjistrohuni",hasAcc:"Keni llogari? Kyçuni",first:"Emri",last:"Mbiemri",phone:"Numri i telefonit",pass:"Fjalëkalimi (të paktën 6 shenja)",booked:"Rezervimi u konfirmua.",cancel:"Anulo",cancelled:"I anuluar",confirmed:"I konfirmuar",completed:"I përfunduar",no_show:"Mosparaqitje",empty:"Ende nuk keni rezervime.",loginFirst:"Kyçuni për të rezervuar.",checkMail:"Kontrolloni email-in për të konfirmuar llogarinë, pastaj kyçuni.",hours:"Orari",addr:"Adresa",tel:"Telefoni",min:"min",setup:"Mungon konfigurimi i Supabase (SUPABASE_URL / ANON_KEY).",day:"çdo ditë",noSlots:"Nuk ka orare për këtë ditë.",sure:"Të anulohet rezervimi?",notConf:"Email-i nuk është konfirmuar. Hapni lidhjen që morët në email, pastaj kyçuni.",waText:"Përshëndetje, kam një pyetje për SOPA SPORT.",repOnce:"Vetëm një herë",repWeeks:"Çdo javë, për {n} javë",repDays:"Çdo ditë, për {n} ditë",terms:"termine",skipped:"Të zëna (nuk u rezervuan)",cancelSeries:"Anulo serinë",sureSeries:"Të anulohen të gjitha rezervimet e ardhshme të kësaj serie?",cancelledN:"Rezervime të anuluara",otherDate:"Ose zgjidhni një datë tjetër (deri në 1 vit përpara)",perSlot:"Çmimi për termin"},
+en:{payInfo:"Payment is made on site, before or after the game.",paid:"Paid",payOnsite:"Pay on site",seriesNote:"The series can only be cancelled by the manager.",seriesNote2:"You can cancel single dates; the whole series can only be cancelled by the manager.",docPdf:"PDF",docCal:"+ Calendar",promoHead:"Long-term booking promo",promoSave:"You save",promoHint:"Pick a time, then choose a plan (months or year).",repMonths:"Weekly for {m} months ({n} weeks)",repYear:"Weekly for 1 year (52 weeks)",promo:"Promo",again:"Book again",rebookNo:"That time is not available. Please pick another.",needPhone:"Enter your phone number (at least 8 digits) so we can reach you if anything changes.",forgot:"Forgot your password?",resetTitle:"Reset password",resetSend:"Send reset link",resetSent:"If this email has an account, you will receive a link to create a new password. Also check your Spam folder.",newTitle:"New password",newSave:"Save password",newPass:"New password (at least 6 characters)",pass2:"Repeat new password",passMismatch:"Passwords do not match.",passShort:"Password must be at least 6 characters.",passSaved:"Password changed. You are now logged in.",backLogin:"Back to log in",needEmail:"Enter the email you registered with.",wish:"Enjoy your game!",title:"SOPA SPORT – Book a pitch",profile:"Profile",admin:"Admin",heroTitle:"Book. Play. Win.",heroText:"Two indoor football pitches in Lipjan. Choose an available time and book in seconds.",cta:"BOOK A PITCH",book:"Book a pitch",free:"Available",busy:"Booked",past:"Past",mine:"My bookings",prices:"Prices",perHour:"hour",info:"Information",total:"Total",back:"Close",confirm:"Confirm booking",login:"Log in",signup:"Sign up",logout:"Log out",noAcc:"Don’t have an account? Sign up",hasAcc:"Already have an account? Log in",first:"First name",last:"Last name",phone:"Phone number",pass:"Password (at least 6 characters)",booked:"Your booking is confirmed.",cancel:"Cancel",cancelled:"Cancelled",confirmed:"Confirmed",completed:"Completed",no_show:"No-show",empty:"You have no bookings yet.",loginFirst:"Please log in to book.",checkMail:"Check your email to confirm your account, then log in.",hours:"Opening hours",addr:"Address",tel:"Phone",min:"min",setup:"Supabase is not configured (SUPABASE_URL / ANON_KEY).",day:"every day",noSlots:"No times are available on this day.",sure:"Cancel this booking?",notConf:"Your email is not confirmed yet. Open the link we sent you, then log in.",waText:"Hello, I have a question about SOPA SPORT.",repOnce:"One-time booking",repWeeks:"Weekly for {n} weeks",repDays:"Daily for {n} days",terms:"bookings",skipped:"Unavailable dates (not booked)",cancelSeries:"Cancel series",sureSeries:"Cancel all upcoming bookings in this series?",cancelledN:"Bookings cancelled",otherDate:"Or choose another date (up to 1 year ahead)",perSlot:"Price per booking"}
+};
+/* Mesazhet e databazës dhe të kyçjes: [shqip, anglisht] */
+const ERR=[["Fusha është e bllokuar në këtë orar","This pitch is blocked at that time."],["Rezervimet fillojnë vetëm në orë të plota","Bookings start on the hour only."],["Duhet të jeni i kyçur","Please log in first."],["Fusha nuk ekziston ose nuk është aktive","This pitch is not available."],["Fusha nuk ekziston","This pitch does not exist."],["Kohëzgjatje e palejuar","This booking length is not allowed."],["Nuk mund të rezervohet në të kaluarën","You cannot book a time in the past."],["Fillimi duhet të jetë në :00 ose :30","Bookings must start on the hour or half hour."],["Jashtë orarit të punës","This time is outside opening hours."],["Ky orar është i zënë","This time is already booked."],["Rezervimi nuk u gjet","Booking not found."],["Rezervimi nuk anulohet","This booking cannot be cancelled."],["Nuk keni leje","You do not have permission."],["Data është shumë larg","This date is too far ahead."],["Seria nuk u gjet","Booking series not found."],["Email-i ose fjalëkalimi është i pasaktë.","Invalid login credentials"],["Ekziston tashmë një llogari me këtë email.","User already registered"],["Fjalëkalimi duhet të ketë të paktën 6 shenja.","Password should be at least 6 characters"],["Adresa e email-it nuk është e vlefshme.","invalid format"],["Plotësoni email-in dhe fjalëkalimin.","missing email|Anonymous sign-ins|requires a valid password"],["Shumë tentativa. Provoni përsëri më vonë.","rate limit"]];
+function tr(m){
+  let x;
+  if(x=/Anulimi lejohet deri (\d+) orë/.exec(m)) return lang==="sq"?m:`Cancellations are allowed up to ${x[1]} hours before the start time.`;
+  if(x=/Numri i termineve .* deri në (\d+)/.exec(m)) return lang==="sq"?m:`Choose between 2 and ${x[1]} bookings.`;
+  for(const [sq,en] of ERR){
+    if(m===sq) return lang==="sq"?sq:en;
+    if(new RegExp(en,"i").test(m)) return lang==="sq"?sq:m;
+  }
+  return m;
+}
+const fname = n => lang==="en" ? String(n??"").replace(/^Fusha /,"Pitch ") : n;
+let lang = localStorage.getItem("lang") || "sq";
+const t = k => T[lang][k] || k;
+const DOW = {sq:["Die","Hën","Mar","Mër","Enj","Pre","Sht"],en:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"]};
+
+/* ====== GJENDJA ====== */
+const S = {venue:null,fields:[],hours:{},rules:[],field:null,date:null,dur:60,busy:[],busyKey:"",slot:null,staff:false,user:null,authMode:"login"};
+const pad = n => String(n).padStart(2,"0");
+const hm = m => pad(Math.floor(m/60)%24)+":"+pad(m%60);
+const toMin = s => { const [h,m]=s.split(":"); return +h*60+ +m; };
+/* mbyllja në minuta: 00:00 = 1440 (mesnatë); mbyllje <= hapje (p.sh. 01:00) = pas mesnate, ditën tjetër */
+const closeOf = h => { if(h.close_time.startsWith("00:00")) return 1440; const o=toMin(h.open_time), c=toMin(h.close_time); return c<=o ? c+1440 : c; };
+const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const eur = n => Number(n).toFixed(2).replace(/\.00$/,"")+"€";
+const msg = (el,type,txt) => { $(el).innerHTML = txt ? `<div class="msg ${type}">${esc(txt)}</div>` : ""; };
+
+/* ====== ORA NË ZONËN E QENDRËS (Europe/Belgrade) -> UTC ====== */
+function tzOffset(ms,tz){
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:tz,hourCycle:"h23",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23",second:"2-digit"}).formatToParts(new Date(ms)).map(x=>[x.type,x.value]));
+  return Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute,p.second) - Math.floor(ms/1000)*1000;
+}
+function localToUtc(dateStr,min,tz){
+  const [y,m,d]=dateStr.split("-").map(Number);
+  const guess = Date.UTC(y,m-1,d,0,min);
+  let ms = guess - tzOffset(guess,tz);
+  ms = guess - tzOffset(ms,tz);
+  return ms;
+}
+
+/* ====== PAMJA ====== */
+async function updateBadge(){   // njoftimet janë vetëm brenda faqes: shfaq numrin e palexuarave pranë "Profili"
+  const a=$("appLink"); if(!a) return;
+  if(!S.user){ a.removeAttribute("data-n"); return; }
+  try{ const {count}=await sb.from("notifications").select("id",{count:"exact",head:true}).eq("user_id",S.user.id).eq("channel","in_app").is("read_at",null);
+    if(count>0) a.setAttribute("data-n",count>99?"99+":String(count)); else a.removeAttribute("data-n"); }catch(e){}
+}
+setInterval(()=>{ if(!document.hidden) updateBadge(); },60000);
+document.addEventListener("visibilitychange",()=>{ if(!document.hidden) updateBadge(); });
+async function links(){
+  $("appLink").classList.toggle("hide",!S.user); let st=false; updateBadge();
+  if(S.user){ const {data}=await sb.from("user_roles").select("role").eq("user_id",S.user.id); st=(data||[]).some(r=>r.role!=="client"); }
+  S.staff=st;
+  $("admLink").classList.toggle("hide",!st);
+}
+function applyLang(){
+  document.documentElement.lang = lang; document.title = t("title"); renderFields();
+  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));
+  document.querySelectorAll("[data-p]").forEach(e=>e.placeholder=t(e.dataset.p));
+  $("langBtn").textContent = lang==="sq" ? "EN" : "SQ";
+  $("accBtn").textContent = S.user ? t("logout") : t("login");
+  renderAuthSheet(); renderDays(); renderDurs(); renderSlots(); renderPrices(); renderInfo(); loadMine(); links();
+}
+function isoDate(d){ return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; }
+
+function renderFields(){
+  $("fieldTabs").innerHTML = S.fields.map(f=>`<button class="tab" data-f="${f.id}" aria-pressed="${f.id===S.field}">${esc(fname(f.name))}</button>`).join("");
+  $("fieldTabs").querySelectorAll(".tab").forEach(b=>b.onclick=()=>{S.field=b.dataset.f;S.slot=null;renderFields();loadBusy();});
+}
+function renderDays(){
+  const out=[]; const now=new Date();
+  const base=venueToday(); for(let i=0;i<14;i++){ const d=new Date(base.getFullYear(),base.getMonth(),base.getDate()+i); const iso=isoDate(d);
+    out.push(`<button class="day" data-d="${iso}" aria-pressed="${iso===S.date}"><small>${DOW[lang][d.getDay()]}</small><b>${d.getDate()}</b></button>`); }
+  $("days").innerHTML = out.join("");
+  $("days").querySelectorAll(".day").forEach(b=>b.onclick=()=>{S.date=b.dataset.d;S.slot=null;renderDays();loadBusy();});
+  const p=$("datePick"); p.min=isoDate(base); p.max=isoDate(new Date(base.getFullYear()+1,base.getMonth(),base.getDate())); p.value=S.date||"";
+  p.onchange=()=>{ if(!p.value||p.value<p.min||p.value>p.max){ p.value=S.date; return; } S.date=p.value;S.slot=null;renderDays();loadBusy(); };
+}
+function venueToday(){ return new Date(new Intl.DateTimeFormat("en-CA",{timeZone:S.venue?.timezone||"Europe/Belgrade",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())+"T12:00:00"); }
+function renderDurs(){}  // kohëzgjatja është gjithmonë 60 min
+function renderSlots(){
+  if(!S.venue||!S.date||S.busyKey!==S.field+S.date){ $("slots").innerHTML=""; return; }
+  const dow = new Date(S.date+"T12:00:00").getDay(), h = S.hours[dow];
+  if(!h){ $("slots").innerHTML=`<p style="grid-column:1/-1;color:var(--mut)">${t("noSlots")}</p>`; return; }
+  const open=toMin(h.open_time), close = closeOf(h);
+  const tz=S.venue.timezone, now=Date.now(), out=[];
+  for(let s=Math.ceil(open/60)*60; s+S.dur<=close; s+=60){
+    const a=localToUtc(S.date,s,tz), b=a+S.dur*60000;
+    const past = a<=now, hit = past ? [] : S.busy.filter(r=>a<r.e && b>r.s), taken = hit.length>0, wl = taken && !hit.some(r=>r.blocked);
+    out.push(`<button class="slot${taken?" busy":past?" past":""}" ${(taken&&!wl)||past?"disabled":""} ${wl?`data-w="${s}" style="cursor:pointer"`:""} data-s="${s}" aria-pressed="${S.slot===s}"><b>${hm(s)}</b><small>${t(past?"past":taken?"busy":"free")}${wl?" 🔔":""}</small></button>`);
+  }
+  $("slots").innerHTML = out.join("");
+  $("slots").querySelectorAll(".slot:not(:disabled):not(.busy)").forEach(b=>b.onclick=()=>openConfirm(+b.dataset.s));
+  $("slots").querySelectorAll(".slot[data-w]").forEach(b=>b.onclick=()=>joinWait(+b.dataset.w));
+}
+function LL(a,b){ return lang==="sq"?a:b; }
+/* Lista e pritjes: klienti njoftohet kur lirohet një orar i zënë */
+async function joinWait(min){
+  if(!S.user){ msg("bookMsg","err",t("loginFirst")); openAuth(); return; }
+  if(!await uiDialog(LL("Ky orar është i zënë. Të të njoftojmë brenda faqes (te Profili → Njoftimet) nëse lirohet?","This time is taken. Notify you in the app (Profile → Notifications) if it becomes free?"),true,LL("Po, më njofto","Yes, notify me"),LL("Jo","No"))) return;
+  const a=localToUtc(S.date,min,S.venue.timezone);
+  const {error}=await sb.from("waitlist").insert({field_id:S.field,starts_at:new Date(a).toISOString(),ends_at:new Date(a+S.dur*60000).toISOString()});
+  await uiDialog(error?(error.code==="23505"?LL("Je tashmë në listën e pritjes për këtë orar.","You are already on the waitlist for this time."):tr(error.message)):LL("Je në listë! Do të njoftohesh sapo të lirohet.","You're on the list! We'll notify you as soon as it opens up."),false);
+  loadMine();
+}
+function rateFor(min,dow){
+  const r = S.rules.filter(x=>x.field_id===S.field && (x.day_of_week===null||x.day_of_week===dow) && (min>=1440 ? x.to_time.startsWith("00:00") : (min>=toMin(x.from_time) && min<(x.to_time.startsWith("00:00")?1440:toMin(x.to_time)))))
+    .sort((a,b)=>(b.day_of_week!==null)-(a.day_of_week!==null))[0];
+  return r ? +r.price_per_hour : +S.fields.find(f=>f.id===S.field).base_price_per_hour;
+}
+function renderPrices(){
+  $("priceTbl").innerHTML = S.fields.map(f=>{
+    const rules=S.rules.filter(r=>r.field_id===f.id);
+    const rows=[`<tr><td>${esc(fname(f.name))}</td><td>${eur(f.base_price_per_hour)} / ${t("perHour")}</td></tr>`];
+    rules.forEach(r=>rows.push(`<tr><td style="color:var(--mut);padding-left:12px">${r.from_time.slice(0,5)}–${r.to_time.slice(0,5)} ${r.day_of_week===null?t("day"):DOW[lang][r.day_of_week]}</td><td>${eur(r.price_per_hour)} / ${t("perHour")}</td></tr>`));
+    return rows.join("");
+  }).join("");
+}
+function normNum(raw){ let d=(raw||"").replace(/\D/g,""); if(!d) return ""; if(d.startsWith("00")) d=d.slice(2); else if(d.startsWith("0")) d="383"+d.slice(1); return d.replace(/^3830/,"383"); }
+function setChat(){
+  const wa=normNum(S.venue?.whatsapp_phone||S.venue?.phone), vi=normNum(S.venue?.viber_phone||S.venue?.phone);   // numra të veçantë; nëse mungojnë, numri kryesor
+  $("chat").classList.toggle("hide",!wa&&!vi);
+  $("chWa").classList.toggle("hide",!wa); $("chVi").classList.toggle("hide",!vi);
+  if(wa) $("chWa").href=`https://wa.me/${wa}?text=${encodeURIComponent(t("waText"))}`;
+  if(vi) $("chVi").href=`viber://chat?number=%2B${vi}`; }
+function renderInfo(){
+  if(!S.venue) return;
+  setChat(); renderPromoBanner();
+  const v=S.venue, hrs=Object.keys(S.hours).sort().map(d=>`${DOW[lang][d]} ${S.hours[d].open_time.slice(0,5)}–${S.hours[d].close_time.slice(0,5)}`).join(", ");
+  $("info").innerHTML = `<div><b>${t("addr")}:</b> ${esc(v.address||"-")}</div><div><b>${t("tel")}:</b> ${v.phone?`<a style="color:var(--g)" href="tel:${esc(v.phone)}">${esc(v.phone)}</a>`:"-"}</div><div><b>${t("hours")}:</b> ${esc(hrs)}</div>`;
+}
+
+/* ====== TË DHËNAT ====== */
+async function init(){
+  if((SUPABASE_URL.includes("YOUR-PROJECT")||SUPABASE_ANON_KEY.includes("YOUR-ANON"))){ msg("bookMsg","err",t("setup")); applyLang(); return; }
+  const {data:{session}} = await sb.auth.getSession(); S.user = session?.user||null;
+  sb.auth.onAuthStateChange((_e,s)=>{S.user=s?.user||null; if(_e==="PASSWORD_RECOVERY"){ S.authMode="newpass"; } applyLang(); if(_e==="PASSWORD_RECOVERY") openAuth(); });
+  const [v,f,h,r] = await Promise.all([
+    sb.from("venues").select("*").limit(1).single(),
+    sb.from("fields").select("*").eq("is_active",true).order("sort_order"),
+    sb.from("opening_hours").select("*"),
+    sb.from("pricing_rules").select("*")]);
+  if(v.error||f.error){ msg("bookMsg","err",(v.error||f.error).message); applyLang(); return; }
+  S.venue=v.data; S.fields=f.data; S.rules=r.data||[];
+  try{ const pr=await sb.from("promo_tiers").select("weeks,percent").order("weeks"); S.promo=pr.data||[]; }catch(e){ S.promo=[]; }
+  (h.data||[]).forEach(x=>S.hours[x.day_of_week]=x);
+  S.field=S.fields[0]?.id; S.date=isoDate(venueToday());
+  renderFields(); applyLang(); loadBusy();
+}
+async function loadBusy(){
+  if(!S.field||!S.date) return;
+  const key=S.field+S.date;
+  const hh=S.hours[new Date(S.date+"T12:00:00").getDay()];
+  const days=[S.date];
+  if(hh && closeOf(hh)>1440){ const [y,m,d]=S.date.split("-").map(Number), n=new Date(Date.UTC(y,m-1,d+1)); days.push(n.toISOString().slice(0,10)); }   // termini pas mesnate bie në ditën tjetër
+  const res=await Promise.all(days.map(p_day=>sb.rpc("get_busy_slots",{p_field_id:S.field,p_day})));
+  let blocked=[]; try{ blocked=(await Promise.all(days.map(p_day=>sb.rpc("get_blocked_slots",{p_field_id:S.field,p_day})))).flatMap(r=>r.data||[]); }catch(e){}   // bllokimet e stafit (patch 13)
+  if(key!==S.field+S.date) return;   // përgjigje e vjetër: u ndërrua fusha/data
+  const error=res.find(r=>r.error)?.error, data=res.flatMap(r=>r.data||[]);
+  if(error){ S.busyKey=""; renderSlots(); msg("bookMsg","err",error.message); return; }
+  S.busy=data.map(r=>({s:Date.parse(r.starts_at),e:Date.parse(r.ends_at)})).concat(blocked.map(r=>({s:Date.parse(r.starts_at),e:Date.parse(r.ends_at),blocked:true})));
+  S.busyKey=key; renderSlots();
+}
+/* Sinkronizimi: rezervimet e reja (p.sh. nga stafi) shfaqen pa rifreskim të faqes */
+setInterval(()=>{ if(!document.hidden && S.venue) loadBusy(); },30000);
+document.addEventListener("visibilitychange",()=>{ if(!document.hidden && S.venue) loadBusy(); });
+
+/* ====== REZERVIMI ====== */
+/* Promo: përqindja e planit më të madh që nuk e kalon numrin e javëve (vetëm seri javore) */
+const MONTHS={4:1,8:2,12:3,26:6};
+function planName(n){ if(n===52) return lang==="sq"?"1 vit":"1 year"; if(MONTHS[n]){ const m=MONTHS[n]; return lang==="sq"?`${m} muaj`:`${m} month${m>1?"s":""}`; } return lang==="sq"?`${n} javë`:`${n} weeks`; }
+function promoList(){ return (S.promo||[]).filter(x=>+x.percent>0).map(x=>`<b>${planName(x.weeks)}</b> −${+x.percent}%`).join(" · "); }
+const PROMO_BOX='background:rgba(47,227,107,.12);border:1px solid var(--g);border-radius:10px;padding:10px 12px;margin:8px 0;font-size:14px;line-height:1.4';
+function renderPromoBanner(){ const l=promoList(); $("promoBanner").innerHTML = l ? `<div style="${PROMO_BOX}">🎁 <b>${t("promoHead")}</b><br>${l}<br><span style="color:var(--mut)">${t("promoHint")}</span></div>` : ""; }
+function pctFor(n,every){ if(every!==7||n<2||!S.promo) return 0; let p=0; S.promo.forEach(x=>{ if(x.weeks<=n) p=+x.percent||0; }); return p; }
+function repLabel(n,e){
+  let l; if(e===1) l=t("repDays").replace("{n}",n); else if(n===1) l=t("repOnce"); else if(n===52) l=t("repYear");
+  else if(MONTHS[n]) l=t("repMonths").replace("{m}",MONTHS[n]).replace("{n}",n); else l=t("repWeeks").replace("{n}",n);
+  const pc=pctFor(n,e); return pc>0 ? `${l} · −${pc}%` : l;
+}
+function showCPrice(){
+  const [n,e]=$("cRep").value.split(":").map(Number), pc=pctFor(n,e), gross=S.price*n, net=Math.round(gross*(100-pc))/100, save=Math.round((gross-net)*100)/100;
+  $("cPrice").textContent = eur(n<=1?S.price:net);
+  let h="";
+  if(n>1 && pc>0) h+=`<div style="${PROMO_BOX}">🎉 <b>${t("promo")} −${pc}%</b> · ${t("promoSave")} <b>${eur(save)}</b><br><span style="color:var(--mut)">${n} × ${eur(S.price)} = <s>${eur(gross)}</s> → ${eur(net)}</span></div>`;
+  else { const l=promoList(); if(l) h+=`<div style="${PROMO_BOX}">🎁 ${t("promoHead")}: ${l}</div>`; if(n>1) h+=`<div class="mut" style="font-size:13px">${n} × ${eur(S.price)} = ${eur(gross)}</div>`; }
+  if(n>1) h+=`<div class="mut" style="font-size:13px;margin-top:4px">ⓘ ${t("seriesNote2")}</div>`;
+  $("cPromo").innerHTML=h;
+  /* Pagesa: tani vetëm "në vend". Kur lidhet një ofrues pagese dhe venues.online_payments = true, këtu shtohet zgjedhja "Paguaj online". */
+  $("cPay").innerHTML=`💶 ${t("payInfo")}`;
+}
+function openConfirm(min){
+  if(!S.user){ msg("bookMsg","err",t("loginFirst")); openAuth(); return; }
+  S.slot=min; renderSlots();
+  const f=S.fields.find(x=>x.id===S.field), dow=new Date(S.date+"T12:00:00").getDay();
+  const price = rateFor(min,dow)*S.dur/60;
+  $("cSum").innerHTML = `<h2 style="margin-bottom:8px">${esc(fname(f.name))}</h2><div class="sum"><span>${S.date}</span><span>${hm(min)}–${hm(min+S.dur)}</span></div>`;
+  S.price = price;
+  $("cRep").innerHTML = ["1:7","4:7","8:7","12:7","26:7","52:7","7:1","14:1"].map(v=>{const [n,e]=v.split(":").map(Number);return `<option value="${v}">${repLabel(n,e)}</option>`;}).join("");
+  $("cRep").onchange = showCPrice;
+  $("cUnit").textContent = eur(price); showCPrice(); msg("cMsg","",""); $("confirm").classList.add("open");
+}
+$("cNo").onclick = () => { $("confirm").classList.remove("open"); S.slot=null; renderSlots(); };
+$("cYes").onclick = async () => {
+  $("cYes").disabled=true;
+  await sb.from("profiles").update({language:lang}).eq("id",S.user.id);   // gjuha e email-it të konfirmimit
+  const [n,every]=$("cRep").value.split(":").map(Number), start = new Date(localToUtc(S.date,S.slot,S.venue.timezone)).toISOString();
+  const args={p_field_id:S.field,p_starts_at:start,p_duration_min:S.dur};
+  if(n>1){ args.p_weeks=n; args.p_every_days=every; }
+  if(S.staff) args.p_user_id=S.user.id;
+  if(n>1){
+    $("cYes").textContent="…";
+    let chk=null; try{ chk=await checkSeries(seriesDates(S.date,n,every),S.slot); }catch(e){ chk=null; }
+    $("cYes").textContent=t("confirm");
+    if(chk){
+      const free=chk.filter(x=>x.free), busy=chk.filter(x=>!x.free).map(x=>x.day);
+      if(!free.length){ $("cYes").disabled=false; msg("cMsg","err",L("Asnjë nga datat nuk është e lirë për këtë orë. Zgjidhni një orë tjetër.","None of these dates is available at this time. Please pick another time.")); return; }
+      if(busy.length){
+        const tot=Math.round(S.price*free.length*(100-pctFor(n,every)))/100;
+        const ok=await uiDialog(L(`Nga ${chk.length} data, ${busy.length} janë të zëna:\n${listDays(busy,12)}\n\nDo të rezervohen vetëm ${free.length} data të lira.\nTotali: ${eur(tot)}.\n\nDoni të vazhdoni?`,`Of ${chk.length} dates, ${busy.length} are unavailable:\n${listDays(busy,12)}\n\nOnly the ${free.length} free dates will be booked.\nTotal: ${eur(tot)}.\n\nContinue?`),true,L("Po, rezervo të lirat","Yes, book the free ones"),L("Kthehu","Go back"));
+        if(!ok){ $("cYes").disabled=false; return; }
+      }
+    }
+  }
+  const {data,error}=await sb.rpc(n>1?"create_recurring_booking":"create_booking",args);
+  $("cYes").disabled=false;
+  if(error){ msg("cMsg","err",tr(error.message)); loadBusy(); return; }
+  const fld=esc(fname(S.fields.find(f=>f.id===S.field).name)), time=`${hm(S.slot)}–${hm(S.slot+S.dur)}`;
+  $("confirm").classList.remove("open");
+  let h=`✅ <b>${esc(t("booked"))}</b><br>${fld} · ${time}`;
+  if(n>1){
+    const skipped=new Set(data.skipped||[]), days=seriesDates(S.date,n,every), booked=days.filter(d=>!skipped.has(dmyS(d))), miss=days.filter(d=>skipped.has(dmyS(d)));
+    const net=Math.round(data.total*(100-pctFor(n,every)))/100;
+    h+=`<br><br><b>${L("Të rezervuara","Booked")}: ${data.created} ${L("nga","of")} ${n}</b>`;
+    if(booked.length===data.created) h+=`<br>${booked.slice(0,12).map(d=>"• "+esc(dayLabel(d))).join("<br>")}${booked.length>12?`<br>… +${booked.length-12} ${L("të tjera","more")}`:""}`;
+    if(miss.length) h+=`<br><br><b>${L("Nuk u rezervuan","Not booked")} (${miss.length}, ${L("ishin të zëna","unavailable")}):</b><br>${esc(listDays(miss,12))}`;
+    h+=`<br><br>${t("total")}: <b>${eur(net)}</b>${pctFor(n,every)?` (${t("promo")} −${pctFor(n,every)}%)`:""}`;
+    h+=`<br><br><button class="btn ghost sm" data-go="mine">${L("PDF dhe kalendar te Rezervimet e mia ↓","PDF and calendar in My bookings ↓")}</button>`;
+  } else {
+    h=`✅ <b>${esc(t("booked"))}</b><br>${fld} · ${esc(dayLabel(S.date))} · ${time}<br>${t("total")}: <b>${eur(data.price)}</b>`;
+  }
+  h+=`<br><br>${esc(t("wish"))}`;
+  S.slot=null; $("bookMsg").innerHTML=`<div class="msg ok">${h}</div>`;
+  const go=$("bookMsg").querySelector("[data-go]"); if(go) go.onclick=()=>$("mine").scrollIntoView({behavior:"smooth"});
+  await loadBusy(); loadMine(); $("bookMsg").scrollIntoView({block:"center"});
+};
+/* ---- Seri: kontroll i datave PARA rezervimit dhe mesazh i qartë PAS tij ---- */
+const L=(a,b)=>lang==="sq"?a:b;
+const dmyS=day=>day.split("-").reverse().join(".");
+const dayLabel=day=>{ const [y,m,d]=day.split("-").map(Number); return new Date(Date.UTC(y,m-1,d)).toLocaleDateString(lang==="sq"?"sq-AL":"en-GB",{weekday:"short",timeZone:"UTC"})+" "+dmyS(day); };
+const addDays=(day,k)=>{ const [y,m,d]=day.split("-").map(Number); return new Date(Date.UTC(y,m-1,d+k)).toISOString().slice(0,10); };
+const seriesDates=(day,n,every)=>Array.from({length:n},(_,i)=>addDays(day,i*every));
+async function checkSeries(days,minute){
+  const cache={}, tz=S.venue.timezone;
+  const busyOf=day=>cache[day]||(cache[day]=sb.rpc("get_busy_slots",{p_field_id:S.field,p_day:day}).then(r=>{ if(r.error) throw r.error; return (r.data||[]).map(x=>({s:Date.parse(x.starts_at),e:Date.parse(x.ends_at)})); }));
+  const one=async day=>{
+    const h=S.hours[new Date(day+"T12:00:00").getDay()];
+    if(!h||minute<toMin(h.open_time)||minute+S.dur>closeOf(h)) return {day,free:false};
+    const st=new Date(localToUtc(day,minute,tz)).getTime(), en=st+S.dur*60000;
+    if(st<=Date.now()) return {day,free:false};
+    const lists=[await busyOf(day)]; if(minute+S.dur>1440) lists.push(await busyOf(addDays(day,1)));
+    return {day,free:!lists.flat().some(b=>st<b.e&&en>b.s)};
+  };
+  const out=[]; for(let i=0;i<days.length;i+=8) out.push(...await Promise.all(days.slice(i,i+8).map(one)));
+  return out;
+}
+const dmShort=day=>dmyS(day).slice(0,5);
+function listDays(arr,max){ const s=arr.slice(0,max).map(dmShort).join(", "); return arr.length>max?`${s} +${arr.length-max} ${L("të tjera","more")}`:s; }
+
+/* Rezervo përsëri: e njëjta fushë, e njëjta ditë e javës dhe ora, në datën e parë të ardhshme */
+function localParts(iso){
+  const tz=S.venue?.timezone||"Europe/Belgrade";
+  const p=Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:tz,weekday:"short",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date(iso)).map(x=>[x.type,x.value]));
+  return {dow:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(p.weekday),min:(+p.hour)*60+(+p.minute)};
+}
+async function goSlot(fieldId,iso){   // hap orarin e saktë të liruar dhe e kontrollon sërish para konfirmimit
+  const tz=S.venue?.timezone||"Europe/Belgrade", {min:m0}=localParts(iso);
+  let day=new Intl.DateTimeFormat("en-CA",{timeZone:tz}).format(new Date(iso)), min=m0;
+  if(m0===0){ const d=new Date(day+"T12:00:00"); d.setDate(d.getDate()-1); day=isoDate(d); min=1440; }   // 00:00 i përket ditës paraprake
+  if(!S.fields.some(f=>f.id===fieldId)) return;
+  S.field=fieldId; S.date=day; S.slot=null; renderFields(); renderDays(); await loadBusy();
+  $("book").scrollIntoView({behavior:"smooth"});
+  const st=new Date(localToUtc(day,min)).getTime();
+  if(st<=Date.now() || S.busy.some(b=>st<b.e && st+S.dur*60000>b.s)){ msg("bookMsg","err",LL("Na vjen keq, ky orar u rezervua përsëri. Mbetesh në listën e pritjes.","Sorry, this time was just taken again. You stay on the waitlist.")); loadMine(); return; }
+  openConfirm(min);
+}
+async function rebook(fieldId,iso){
+  const {dow,min:m0}=localParts(iso), min=m0===0?1440:m0, wd=m0===0?(dow+6)%7:dow;   // 00:00 i përket ditës paraprake
+  const base=venueToday(); let pick=null;
+  for(let i=0;i<=7&&!pick;i++){ const d=new Date(base.getFullYear(),base.getMonth(),base.getDate()+i); if(d.getDay()!==wd) continue; const day=isoDate(d); if(new Date(localToUtc(day,min)).getTime()>Date.now()) pick=day; }
+  if(!pick||!S.fields.some(f=>f.id===fieldId)) return;
+  S.field=fieldId; S.date=pick; S.slot=null; renderFields(); renderDays(); await loadBusy();
+  $("book").scrollIntoView({behavior:"smooth"});
+  const h=S.hours[new Date(pick+"T12:00:00").getDay()], st=new Date(localToUtc(pick,min)).getTime();
+  const inHours=h && min>=toMin(h.open_time) && min+S.dur<=closeOf(h);
+  if(!inHours || S.busy.some(b=>st<b.e && st+S.dur*60000>b.s)){ msg("bookMsg","err",t("rebookNo")); return; }
+  openConfirm(min);
+}
+/* ====== PDF DHE KALENDAR (.ics) PËR REZERVIMET ====== */
+async function loadJsPdf(){
+  if(window.jspdf) return;
+  await new Promise((res,rej)=>{ const s=document.createElement("script"); s.src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"; s.onload=res; s.onerror=()=>rej(new Error("Nuk u ngarkua biblioteka PDF. Kontrolloni internetin.")); document.head.appendChild(s); });
+}
+async function docVenue(){ if(typeof S!=="undefined"&&S.venue) return S.venue; const {data}=await sb.from("venues").select("*").limit(1).single(); return data||{}; }
+async function docMe(){ const {data:{user}}=await sb.auth.getUser(); const {data:p}=user?await sb.from("profiles").select("first_name,last_name,phone").eq("id",user.id).single():{data:null}; return {email:user?.email||"",name:[p?.first_name,p?.last_name].filter(Boolean).join(" "),phone:p?.phone||""}; }
+async function docRows(ref){
+  const [kind,id]=ref.split(":"), from=new Date(Date.now()-864e5).toISOString();
+  let q=sb.from("bookings").select("*,fields(name)").neq("status","cancelled").gte("starts_at",from).order("starts_at");
+  q = kind==="series" ? q.eq("series_id",id) : q.eq("id",id);
+  const {data,error}=await q; if(error) throw error; if(!data||!data.length) throw new Error("Nuk ka data të ardhshme për këtë rezervim.");
+  return data;
+}
+function docSave(name,type,content){
+  const url=URL.createObjectURL(content instanceof Blob?content:new Blob([content],{type}));
+  const a=document.createElement("a"); a.href=url; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),4000);
+}
+function docIcs(rows,v){
+  const f=d=>new Date(d).toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"");
+  const esc=s=>String(s==null?"":s).replace(/([,;\\])/g,"\\$1").replace(/\n/g,"\\n");
+  const L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//SOPA SPORT//Rezervime//SQ","CALSCALE:GREGORIAN","METHOD:PUBLISH"];
+  rows.forEach(b=>{ const end=b.ends_at||new Date(new Date(b.starts_at).getTime()+36e5);
+    L.push("BEGIN:VEVENT","UID:"+b.id+"@sopasport","DTSTAMP:"+f(new Date()),"DTSTART:"+f(b.starts_at),"DTEND:"+f(end),
+      "SUMMARY:"+esc("SOPA SPORT · "+(b.fields&&b.fields.name||"Fusha")),"LOCATION:"+esc([v.name,v.address].filter(Boolean).join(", ")),
+      "DESCRIPTION:"+esc("Çmimi: "+b.price+" EUR"+(v.phone?" · Tel: "+v.phone:"")),
+      "BEGIN:VALARM","TRIGGER:-PT2H","ACTION:DISPLAY","DESCRIPTION:Rezervimi në SOPA SPORT","END:VALARM","END:VEVENT"); });
+  L.push("END:VCALENDAR"); return L.join("\r\n");
+}
+async function docPdf(rows,v,me){
+  await loadJsPdf(); const {jsPDF}=window.jspdf, doc=new jsPDF({unit:"mm",format:"a4"}), tz=v.timezone||"Europe/Belgrade";
+  const eur2=n=>(Math.round(n*100)/100).toString().replace(/\.0+$/,"")+" EUR";
+  const dFmt=d=>new Date(d).toLocaleDateString("sq-AL",{timeZone:tz,weekday:"long",day:"2-digit",month:"2-digit",year:"numeric"});
+  const tFmt=d=>new Date(d).toLocaleTimeString("en-GB",{timeZone:tz,hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
+  const code=String(rows[0].series_id||rows[0].id).slice(0,8).toUpperCase(), total=rows.reduce((s,b)=>s+Number(b.price||0),0);
+  doc.setFillColor(10,10,10); doc.rect(0,0,210,30,"F");
+  doc.setFont("helvetica","bold"); doc.setFontSize(22); doc.setTextColor(255,255,255); doc.text("SOPA",14,19);
+  const w=doc.getTextWidth("SOPA"); doc.setTextColor(60,200,90); doc.text("SPORT",14+w,19);
+  doc.setTextColor(30,30,30); doc.setFontSize(16); doc.text(rows.length>1?"Konfirmim i serisë së rezervimeve":"Konfirmim rezervimi",14,44);
+  doc.setFont("helvetica","normal"); doc.setFontSize(10); doc.setTextColor(90,90,90);
+  let y=52; const line=(l,t)=>{ if(!t) return; doc.setFont("helvetica","bold"); doc.text(l,14,y); doc.setFont("helvetica","normal"); doc.text(String(t),52,y); y+=6; };
+  line("Nr. rezervimit:",code); line("Klienti:",me.name||me.email); line("Email:",me.email); line("Telefoni:",me.phone);
+  line("Vendi:",[v.name,v.address].filter(Boolean).join(", ")); line("Kontakt:",v.phone);
+  line("Pagesa:",rows.every(b=>b.payment_status==="paid")?"Paguar":"Në vend (para ose pas lojës)");
+  y+=4; const head=()=>{ doc.setFillColor(235,235,235); doc.rect(14,y-5,182,8,"F"); doc.setFont("helvetica","bold"); doc.setTextColor(30,30,30);
+    doc.text("Nr",16,y); doc.text("Data",30,y); doc.text("Ora",100,y); doc.text("Fusha",125,y); doc.text("Çmimi",194,y,{align:"right"}); y+=8; doc.setFont("helvetica","normal"); };
+  head();
+  rows.forEach((b,i)=>{ if(y>270){ doc.addPage(); y=20; head(); }
+    doc.setTextColor(40,40,40); doc.text(String(i+1),16,y); doc.text(dFmt(b.starts_at),30,y);
+    doc.text(tFmt(b.starts_at)+" – "+tFmt(b.ends_at||new Date(new Date(b.starts_at).getTime()+36e5)),100,y);
+    doc.text(String(b.fields&&b.fields.name||"Fusha"),125,y); doc.text(eur2(Number(b.price||0)),194,y,{align:"right"});
+    doc.setDrawColor(225,225,225); doc.line(14,y+2.5,196,y+2.5); y+=7; });
+  if(y>255){ doc.addPage(); y=20; }
+  y+=4; doc.setFont("helvetica","bold"); doc.setFontSize(12); doc.setTextColor(20,20,20); doc.text("Totali: "+eur2(total),194,y,{align:"right"}); y+=6;
+  const pct=Number(rows[0].discount_pct||0); doc.setFont("helvetica","normal"); doc.setFontSize(9); doc.setTextColor(90,90,90);
+  if(pct>0){ doc.text("Çmimi përfshin promon -"+pct+"% për rezervim afatgjatë.",194,y,{align:"right"}); y+=6; }
+  y+=6; const notes=["Rezervimi është i vlefshëm vetëm për datat dhe orët e mësipërme.","Anulimi i datave të veçanta bëhet te faqja, brenda afatit të anulimit.",rows.length>1?"Seria anulohet vetëm përmes menaxherit"+(v.phone?": "+v.phone+".":"."):"Për ndryshime kontaktoni"+(v.phone?": "+v.phone+".":" menaxherin.")];
+  notes.forEach(n=>{ if(y>285){ doc.addPage(); y=20; } doc.text("• "+n,14,y); y+=5; });
+  doc.setFontSize(8); doc.setTextColor(140,140,140); doc.text("Gjeneruar më "+new Date().toLocaleDateString("sq-AL",{timeZone:tz}),14,290);
+  return doc;
+}
+async function bookingDoc(kind,ref,btn){
+  const old=btn?btn.textContent:""; if(btn){ btn.disabled=true; btn.textContent="…"; }
+  try{
+    const rows=await docRows(ref), v=await docVenue();
+    if(kind==="ics") docSave("SOPA_SPORT_rezervimet.ics","text/calendar;charset=utf-8",docIcs(rows,v));
+    else { const doc=await docPdf(rows,v,await docMe()); docSave("SOPA_SPORT_rezervimi_"+String(rows[0].series_id||rows[0].id).slice(0,8)+".pdf","application/pdf",doc.output("blob")); }
+  }catch(e){ await uiDialog(e.message||String(e),false); }
+  if(btn){ btn.disabled=false; btn.textContent=old; }
+}
+
+const docBtns=ref=>`<button class="btn ghost sm" data-doc="pdf|${ref}">${t("docPdf")}</button><button class="btn ghost sm" data-doc="ics|${ref}">${t("docCal")}</button>`;
+async function loadMine(){
+  $("mine").classList.toggle("hide",!S.user); if(!S.user) return;
+  const q=()=>sb.from("bookings").select("*,fields(name)").eq("user_id",S.user.id), nowIso=new Date().toISOString();
+  const [up,past]=await Promise.all([q().gte("starts_at",nowIso).order("starts_at").limit(200), q().lt("starts_at",nowIso).order("starts_at",{ascending:false}).limit(10)]);
+  const error=up.error||past.error, data=[...(up.data||[]),...(past.data||[])];
+  const [wlr,rvq,rrq]=await Promise.all([sb.rpc("my_waitlist"), sb.from("reviews").select("*").eq("user_id",S.user.id), sb.from("release_requests").select("booking_id").eq("user_id",S.user.id).eq("status","open")]);
+  const RR=new Set((rrq.data||[]).map(x=>x.booking_id));
+  let wlq=wlr;   // pa patch 13c: lista nga tabela, pa kontrollin real të orarit
+  if(wlr.error){ const old=await sb.from("waitlist").select("*").eq("user_id",S.user.id).in("status",["waiting","notified"]).gt("starts_at",nowIso).order("starts_at"); wlq={data:(old.data||[]).map(w=>({...w,is_free:false}))}; }
+  const RV=Object.fromEntries((rvq.data||[]).map(x=>[x.booking_id,x]));
+  if(error){ $("myList").innerHTML=`<div class="msg err">${esc(error.message)}</div>`; return; }
+  const tz=S.venue?.timezone||"Europe/Belgrade", loc=lang==="sq"?"sq-AL":"en-GB", seen=new Set();
+  const wlHtml=(wlq.data||[]).map(w=>{ const wh=new Date(w.starts_at).toLocaleString(lang==="sq"?"sq-AL":"en-GB",{timeZone:S.venue?.timezone||"Europe/Belgrade",weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
+    return `<div class="bk"><div>🔔 <b>${esc(fname(S.fields.find(f=>f.id===w.field_id)?.name||""))}</b> · ${esc(wh)}<br><small style="color:${w.is_free?"var(--g)":"var(--mut)"}">${w.is_free?LL("U lirua! Rezervoje tani.","It's free now! Book it."):LL("Në listën e pritjes · orari është ende i zënë","On the waitlist · the time is still taken")}</small></div><div style="display:flex;gap:6px">${w.is_free?`<button class="btn sm" data-wg="${w.id}" data-f="${w.field_id}" data-s="${w.starts_at}">${LL("Rezervo","Book")}</button>`:""}<button class="btn ghost sm" data-wd="${w.id}">${LL("Hiq","Remove")}</button></div></div>`; }).join("");
+  const rateHtml=b=>{ if(!["confirmed","completed"].includes(b.status)||new Date(b.starts_at)>new Date()) return ""; const r=RV[b.id];
+    if(r) return `<div style="margin-top:6px"><span style="color:#f2c94c;letter-spacing:2px">${"★".repeat(r.rating)}${"☆".repeat(5-r.rating)}</span>${r.comment?` <small>${esc(r.comment)}</small>`:""}${r.staff_reply?`<br><small style="color:var(--g)">↳ ${esc(r.staff_reply)}</small>`:""}</div>`;
+    return `<div style="margin-top:8px"><small style="color:var(--mut)">${LL("Si ishte loja?","How was your game?")}</small><div style="display:flex;gap:2px;margin:2px 0">${[1,2,3,4,5].map(n=>`<button data-rs="${b.id}|${n}" style="font-size:26px;color:#f2c94c;padding:0 4px" aria-label="${n}">☆</button>`).join("")}</div><input data-rc="${b.id}" placeholder="${LL("Koment (opsional)","Comment (optional)")}" style="width:100%;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--tx)"></div>`; };
+  $("myList").innerHTML = wlHtml + (data.length ? data.map(b=>{
+    const when=new Date(b.starts_at).toLocaleString(loc,{timeZone:tz,weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
+    const active = b.status==="confirmed"&&new Date(b.starts_at)>new Date();
+    let ser="", docs=""; if(active){ if(b.series_id){ if(!seen.has(b.series_id)){ seen.add(b.series_id); ser=`<small style="color:var(--mut)">ⓘ ${t("seriesNote")}</small>`; docs=docBtns("series:"+b.series_id); } } else docs=docBtns("id:"+b.id); }
+    return `<div class="bk"><div><b>${esc(fname(b.fields?.name))}</b> · ${esc(when)}<br><small>${b.duration_min} ${t("min")} · ${eur(b.price)} · <span class="${b.status==="cancelled"?"st-cancelled":""}">${t(b.status)}</span>${b.payment_status&&b.status==="confirmed"?` · ${b.payment_status==="paid"?`<span style="color:var(--g)">${t("paid")}</span>`:t("payOnsite")}`:""}</small>${docs||ser?`<div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap;align-items:center">${docs}${ser}</div>`:""}${active&&RR.has(b.id)?`<div style="margin-top:6px;color:#f2c94c"><small>⚠ ${LL("E njoftuat stafin që nuk mund të paraqiteni. Orari mbetet i juaji derisa stafi ta konfirmojë.","You told staff you can't make it. The slot stays yours until staff confirm.")}</small></div>`:""}${rateHtml(b)}</div>${active?`<span class="row" style="flex-wrap:wrap;justify-content:flex-end"><button class="btn ghost sm" data-c="${b.id}">${t("cancel")}</button>${RR.has(b.id)?`<button class="btn ghost sm" data-nsx="${b.id}">${LL("Anulo njoftimin","Withdraw notice")}</button>`:`<button class="btn ghost sm" data-ns="${b.id}">${LL("Nuk mund të paraqitem","I can't make it")}</button>`}</span>`:(b.status!=="cancelled"&&b.field_id?`<button class="btn ghost sm" data-again="${b.field_id}|${b.starts_at}">↻ ${t("again")}</button>`:"")}</div>`;
+  }).join("") : `<p style="color:var(--mut)">${t("empty")}</p>`);
+  { const hasUp=data.some(b=>b.status==="confirmed"&&new Date(b.starts_at)>new Date()), bkS=$("book"), mnS=$("mine"); if(hasUp) bkS.parentNode.insertBefore(mnS,bkS); else bkS.after(mnS); }
+  $("myList").querySelectorAll("[data-wg]").forEach(b=>b.onclick=()=>goSlot(b.dataset.f,b.dataset.s));
+  $("myList").querySelectorAll("[data-wd]").forEach(b=>b.onclick=async()=>{ await sb.from("waitlist").delete().eq("id",b.dataset.wd); loadMine(); });
+  $("myList").querySelectorAll("[data-rs]").forEach(b=>b.onclick=async()=>{ const [id,n]=b.dataset.rs.split("|"), c=$("myList").querySelector(`[data-rc="${id}"]`)?.value.trim()||null;
+    const {error}=await sb.from("reviews").insert({booking_id:id,rating:+n,comment:c}); if(error) await uiDialog(tr(error.message),false); else await uiDialog(LL("Faleminderit për vlerësimin!","Thanks for your rating!"),false); loadMine(); });
+  $("myList").querySelectorAll("[data-doc]").forEach(b=>b.onclick=()=>{ const [k,ref]=b.dataset.doc.split("|"); bookingDoc(k,ref,b); });
+  $("myList").querySelectorAll("[data-again]").forEach(b=>b.onclick=()=>{ const [f,i]=b.dataset.again.split("|"); rebook(f,i); });
+  $("myList").querySelectorAll("[data-cs]").forEach(b=>b.onclick=async()=>{ if(!await uiDialog(t("sureSeries"),true)) return; const {data,error}=await sb.rpc("cancel_series",{p_series_id:b.dataset.cs}); await uiDialog(error?tr(error.message):`${t("cancelledN")}: ${data}`,false); loadMine(); loadBusy(); });
+  $("myList").querySelectorAll("[data-ns]").forEach(b=>b.onclick=async()=>{
+    if(!await uiDialog(LL("Të njoftohet stafi që nuk mund të paraqiteni për këtë orë? Ora nuk lirohet automatikisht: stafi vendos dhe mund t'ua japë klientëve në pritje.","Tell staff you can't make this slot? It is not released automatically: staff decide and may give it to someone on the waitlist."),true)) return;
+    const {error}=await sb.rpc("client_notify_no_show",{p_booking_id:b.dataset.ns});
+    await uiDialog(error?tr(error.message):LL("Stafi u njoftua. Do t'ju konfirmojnë.","Staff have been notified. They will confirm with you."),false); loadMine(); });
+  $("myList").querySelectorAll("[data-nsx]").forEach(b=>b.onclick=async()=>{ const {error}=await sb.rpc("client_withdraw_no_show",{p_booking_id:b.dataset.nsx}); if(error) await uiDialog(tr(error.message),false); loadMine(); });
+  $("myList").querySelectorAll("[data-c]").forEach(b=>b.onclick=async()=>{
+    if(!await uiDialog(t("sure"),true)) return;
+    const {error}=await sb.rpc("cancel_booking",{p_booking_id:b.dataset.c});
+    if(error) await uiDialog(tr(error.message),false); loadMine(); loadBusy();
+  });
+}
+
+async function hardLogout(){   // dalje e sigurt: edhe nëse serveri nuk përgjigjet, sesioni lokal fshihet
+  try{ await Promise.race([sb.auth.signOut({scope:"local"}),new Promise(r=>setTimeout(r,2500))]); }catch(e){}
+  try{ Object.keys(localStorage).filter(k=>/^sb-.*-auth-token/.test(k)).forEach(k=>localStorage.removeItem(k)); }catch(e){}
+}
+/* ====== DIALOGE NË FAQE (alert/confirm i shfletuesit ndalon videon e sfondit në iPhone) ====== */
+function uiDialog(msg,withCancel,yesLbl,noLbl){
+  return new Promise(res=>{
+    const o=document.createElement("div");
+    o.style.cssText="position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:20px";
+    const yes=yesLbl||(lang==="sq"?"Po":"Yes"), no=noLbl||(lang==="sq"?"Jo":"No");
+    o.innerHTML=`<div style="max-width:360px;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px"><p style="margin:0 0 16px;white-space:pre-line">${esc(msg)}</p><div style="display:flex;gap:10px">${withCancel?`<button class="btn ghost" data-r="0">${no}</button>`:""}<button class="btn" data-r="1">${withCancel?yes:"OK"}</button></div></div>`;
+    o.onclick=e=>{ const b=e.target.closest("[data-r]"); if(!b) return; o.remove(); res(b.dataset.r==="1"); };
+    document.body.appendChild(o);
+  });
+}
+/* Videoja e sfondit: pa kontrolle, pa ndalesë (rifillon vetë nëse ndalet) */
+function keepBgVideo(){
+  document.querySelectorAll("video").forEach(v=>{
+    v.controls=false; v.removeAttribute("controls"); v.muted=true; v.loop=true;
+    v.setAttribute("playsinline",""); v.setAttribute("webkit-playsinline","");
+    v.setAttribute("disablepictureinpicture",""); v.setAttribute("disableremoteplayback","");
+    if(v.paused && !document.hidden){ const p=v.play(); if(p&&p.catch) p.catch(()=>{}); }
+  });
+}
+document.addEventListener("pause",e=>{ if(e.target.tagName==="VIDEO") setTimeout(keepBgVideo,100); },true);
+document.addEventListener("visibilitychange",()=>{ if(!document.hidden) keepBgVideo(); });
+window.addEventListener("pageshow",keepBgVideo); window.addEventListener("focus",keepBgVideo);
+setInterval(keepBgVideo,3000);
+
+/* ====== LLOGARIA ====== */
+function renderAuthSheet(){
+  const m=S.authMode, su=m==="signup", fg=m==="forgot", np=m==="newpass";
+  $("aTitle").textContent=t(fg?"resetTitle":np?"newTitle":su?"signup":"login");
+  $("aGo").textContent=t(fg?"resetSend":np?"newSave":su?"signup":"login");
+  $("aSwitch").textContent=t(fg||np?"backLogin":su?"hasAcc":"noAcc");
+  $("signupFields").classList.toggle("hide",!su);
+  $("aEmail").classList.toggle("hide",np);
+  $("aPass").classList.toggle("hide",fg);
+  $("aPass2").classList.toggle("hide",!np);
+  $("aForgot").classList.toggle("hide",m!=="login"); $("aForgot").textContent=t("forgot");
+  $("aPass").placeholder=t(np?"newPass":"pass");
+  $("aPass").autocomplete=(su||np)?"new-password":"current-password";
+}
+function openAuth(){ msg("aMsg","",""); $("auth").classList.add("open"); }
+$("aClose").onclick=()=>$("auth").classList.remove("open");
+$("aSwitch").onclick=()=>{S.authMode=S.authMode==="login"?"signup":(S.authMode==="signup"?"login":"login");msg("aMsg","","");renderAuthSheet();};
+$("aForgot").onclick=()=>{S.authMode="forgot";msg("aMsg","","");renderAuthSheet();};
+$("accBtn").onclick=async()=>{ if(S.user){ await hardLogout(); S.user=null; location.reload(); } else openAuth(); };
+$("aGo").onclick=async()=>{
+  const email=$("aEmail").value.trim(), password=$("aPass").value;
+  if(S.authMode==="forgot"){
+    if(!email){ msg("aMsg","err",t("needEmail")); return; }
+    const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
+    msg("aMsg",error?"err":"ok",error?tr(error.message):t("resetSent")); return;
+  }
+  if(S.authMode==="newpass"){
+    if(password.length<6){ msg("aMsg","err",t("passShort")); return; }
+    if(password!==$("aPass2").value){ msg("aMsg","err",t("passMismatch")); return; }
+    const {error}=await sb.auth.updateUser({password});
+    if(error){ msg("aMsg","err",tr(error.message)); return; }
+    $("aPass").value=""; $("aPass2").value=""; S.authMode="login"; renderAuthSheet(); msg("aMsg","ok",t("passSaved"));
+    try{ history.replaceState(null,"",location.pathname); }catch(e){}
+    setTimeout(()=>$("auth").classList.remove("open"),2000); return;
+  }
+  let res;
+  if(S.authMode==="signup"){
+    if($("aPhone").value.replace(/\D/g,"").length<8){ msg("aMsg","err",t("needPhone")); return; }
+    res=await sb.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname,data:{first_name:$("aFirst").value.trim(),last_name:$("aLast").value.trim(),phone:$("aPhone").value.trim()}}});
+    if(!res.error && !res.data.session){ msg("aMsg","ok",t("checkMail")); return; }
+  } else res=await sb.auth.signInWithPassword({email,password});
+  if(res.error){ msg("aMsg","err",/not confirmed/i.test(res.error.message)?t("notConf"):tr(res.error.message)); return; }
+  $("auth").classList.remove("open");
+};
+$("langBtn").onclick=()=>{ lang=lang==="sq"?"en":"sq"; localStorage.setItem("lang",lang); applyLang(); };
+
+
+
+if(RECOVERY) S.authMode="newpass";
+applyLang(); init().then(()=>{ const ag=new URLSearchParams(location.search).get("again"); if(ag){ try{ history.replaceState(null,"",location.pathname); }catch(e){} if(S.user){ const [f,i]=ag.split("|"); rebook(f,i); } } }); if(RECOVERY) openAuth();
+</script>
+<script>
+/* Videoja e sfondit: pa kontrolle, rifillon vetë nëse ndalet, dhe nis me prekjen e parë (iPhone mund ta bllokojë autoplay) */
+(function(){
+  if(window.__bgGuard) return; window.__bgGuard=1;
+  function keep(){
+    document.querySelectorAll("video").forEach(v=>{
+      v.controls=false; v.removeAttribute("controls"); v.muted=true; v.loop=true;
+      v.setAttribute("playsinline",""); v.setAttribute("webkit-playsinline","");
+      v.setAttribute("disablepictureinpicture",""); v.setAttribute("disableremoteplayback","");
+      if(v.paused && !document.hidden){ const p=v.play(); if(p&&p.catch) p.catch(()=>{}); }
+    });
+  }
+  window.keepBgVideo=keep;
+  document.addEventListener("pause",e=>{ if(e.target.tagName==="VIDEO") setTimeout(keep,100); },true);
+  document.addEventListener("visibilitychange",()=>{ if(!document.hidden) keep(); });
+  ["touchstart","click","scroll"].forEach(ev=>document.addEventListener(ev,keep,{passive:true,capture:true}));
+  window.addEventListener("pageshow",keep); window.addEventListener("focus",keep);
+  setInterval(keep,3000); window.addEventListener("load",keep);
+})();
+</script>
+</body>
+</html>
